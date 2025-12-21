@@ -7,4 +7,5 @@ export * from "./footer";
 export * from "./header";
 export * from "./navbar";
 export * from "./projects";
+export * from "./quote";
 export * from "./skills";

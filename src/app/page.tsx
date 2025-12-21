@@ -11,6 +11,7 @@ import {
   Header,
   Navbar,
   Projects,
+  Quote,
   Skills,
 } from "@/components/sections";
 import GridPattern from "@/components/ui/grid-pattern";
@@ -34,6 +35,7 @@ export default function Page() {
 
       <main className="px-4 min-h-lvh">
         <Header data={DATA.HEADER} />
+        <Quote />
         <AboutMe data={DATA.ABOUT_ME} />
         <Experience data={DATA.EXPERIENCE} />
         <Projects data={DATA.PROJECTS} />

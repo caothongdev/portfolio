@@ -23,6 +23,7 @@ export function Navbar() {
         : resolvedTheme === "light"
           ? "dark"
           : "system";
+    
     setTheme(nextTheme);
   };
 
@@ -51,13 +52,15 @@ export function Navbar() {
 
         {isMounted && (
           <MovingElement
-            className="p-[10px] rounded-full"
+            className="p-[10px] rounded-full relative overflow-hidden group"
             change={toggleTheme}
             ariaLabel={`Switch to ${
               resolvedTheme === "dark" ? "light" : "dark"
             } mode`}
           >
-            {resolvedTheme === "dark" ? <Moon /> : <Sun />}
+            <div className="relative z-10 transition-transform duration-300 group-hover:rotate-12">
+              {resolvedTheme === "dark" ? <Moon /> : <Sun />}
+            </div>
           </MovingElement>
         )}
       </nav>

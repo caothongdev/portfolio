@@ -87,13 +87,13 @@ export const DATA = {
       GITHUB: "https://github.com/caothongdev/portfolio",
       DESCRIPTION: [
         "Personal portfolio website designed with responsive layout, modern interface, and optimized user experience.",
-        "Built with Next.js 15 and TypeScript, integrated with Tailwind CSS for fast and consistent styling.",
+        "Built with Next.js 16 and TypeScript, integrated with Tailwind CSS for fast and consistent styling.",
         "Using Framer Motion to create smooth animations and natural transitions.",
         "SEO optimized, supporting dark/light mode and mobile-first design for all devices.",
         "Showcasing my build in public journey and audience X growth.",
       ],
       TECH_STACK: [
-        "Next.js 15",
+        "Next.js 16",
         "TypeScript",
         "Tailwind CSS",
         "Framer Motion",

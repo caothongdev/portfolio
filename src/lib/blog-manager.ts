@@ -238,7 +238,7 @@ Sau 2 năm học hỏi không ngừng, đây là những công nghệ tôi đang
 ![Tech stack modern](https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=400&fit=crop)
 
 ### Frontend
-- **Next.js 15** - Framework React mạnh mẽ
+- **Next.js 16** - Framework React mạnh mẽ
 - **TypeScript** - Type safety cho code chất lượng cao
 - **Tailwind CSS** - Styling hiệu quả và responsive
 - **Framer Motion** - Animation mượt mà
