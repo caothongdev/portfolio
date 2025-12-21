@@ -1,5 +1,6 @@
 import { Github, Linkedin, Mail, Youtube, Facebook, Instagram, Video } from "lucide-react";
 import { MovingElement } from "../navbar";
+import Image from "next/image";
 
 // Custom X (Twitter) icon
 const XIcon = () => (
@@ -15,77 +16,92 @@ export function Header({ data }: { data: Record<string, string> }) {
 
   return (
     <section className="pt-12">
-      <div className="space-y-2">
-        <p className="font-normal text-muted-foreground text-base">
-          hi there👋, I&apos;m
-        </p>
-
-        <div>
-          <h1 className="font-bold text-primary/90 text-4xl tracking-tight">
-            {data.NAME}
-          </h1>
-          <h2 className="flex flex-col gap-0 font-normal text-primary/90 text-base">
-            <p>
-              {data.AGE}, {data.PRONOUN}
-            </p>
-            <p>{data.HEADLINE}</p>
-          </h2>
+      <div className="flex flex-col md:flex-row items-start md:items-center gap-8">
+        {/* Avatar với hiệu ứng đảo màu */}
+        <div className="relative w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-primary/20 shadow-xl">
+          <Image
+            src="/images/avatar.png"
+            alt={data.NAME || "Avatar"}
+            fill
+            className="object-cover dark:invert"
+            quality={100}
+            priority
+            sizes="(max-width: 768px) 128px, 160px"
+          />
         </div>
 
-        <div className="flex items-center gap-4 text-sm">
-          {/* Primary CTA - X/Twitter */}
-          <button
-            onClick={() => handleChange(data.X)}
-            className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground px-4 py-2 rounded-full font-medium text-sm transition-all hover:scale-105"
-          >
-            <XIcon />
-            <span>Follow my journey</span>
-          </button>
-          
-          {/* Other social links */}
-          <div className="flex gap-2">
-            <MovingElement
-              change={() => handleChange(data.EMAIL)}
-              ariaLabel="Email"
+        <div className="flex-1 space-y-2">
+          <p className="font-normal text-muted-foreground text-base">
+            hi there👋, I&apos;m
+          </p>
+
+          <div>
+            <h1 className="font-bold text-primary/90 text-4xl tracking-tight">
+              {data.NAME}
+            </h1>
+            <h2 className="flex flex-col gap-0 font-normal text-primary/90 text-base">
+              <p>
+                {data.AGE}, {data.PRONOUN}
+              </p>
+              <p>{data.HEADLINE}</p>
+            </h2>
+          </div>
+
+          <div className="flex items-center gap-4 text-sm flex-wrap">
+            {/* Primary CTA - X/Twitter */}
+            <button
+              onClick={() => handleChange(data.X)}
+              className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground px-4 py-2 rounded-full font-medium text-sm transition-all hover:scale-105"
             >
-              <Mail />
-            </MovingElement>
-            <MovingElement
-              change={() => handleChange(data.GITHUB)}
-              ariaLabel="Github"
-            >
-              <Github />
-            </MovingElement>
-            <MovingElement
-              change={() => handleChange(data.LINKEDIN)}
-              ariaLabel="Linkedin"
-            >
-              <Linkedin />
-            </MovingElement>
-            <MovingElement
-              change={() => handleChange(data.YOUTUBE)}
-              ariaLabel="YouTube"
-            >
-              <Youtube />
-            </MovingElement>
-            <MovingElement
-              change={() => handleChange(data.FACEBOOK)}
-              ariaLabel="Facebook"
-            >
-              <Facebook />
-            </MovingElement>
-            <MovingElement
-              change={() => handleChange(data.INSTAGRAM)}
-              ariaLabel="Instagram"
-            >
-              <Instagram />
-            </MovingElement>
-            <MovingElement
-              change={() => handleChange(data.TIKTOK)}
-              ariaLabel="TikTok"
-            >
-              <Video />
-            </MovingElement>
+              <XIcon />
+              <span>Follow my journey</span>
+            </button>
+            
+            {/* Other social links */}
+            <div className="flex gap-2">
+              <MovingElement
+                change={() => handleChange(data.EMAIL)}
+                ariaLabel="Email"
+              >
+                <Mail />
+              </MovingElement>
+              <MovingElement
+                change={() => handleChange(data.GITHUB)}
+                ariaLabel="Github"
+              >
+                <Github />
+              </MovingElement>
+              <MovingElement
+                change={() => handleChange(data.LINKEDIN)}
+                ariaLabel="Linkedin"
+              >
+                <Linkedin />
+              </MovingElement>
+              <MovingElement
+                change={() => handleChange(data.YOUTUBE)}
+                ariaLabel="YouTube"
+              >
+                <Youtube />
+              </MovingElement>
+              <MovingElement
+                change={() => handleChange(data.FACEBOOK)}
+                ariaLabel="Facebook"
+              >
+                <Facebook />
+              </MovingElement>
+              <MovingElement
+                change={() => handleChange(data.INSTAGRAM)}
+                ariaLabel="Instagram"
+              >
+                <Instagram />
+              </MovingElement>
+              <MovingElement
+                change={() => handleChange(data.TIKTOK)}
+                ariaLabel="TikTok"
+              >
+                <Video />
+              </MovingElement>
+            </div>
           </div>
         </div>
       </div>
