@@ -21,7 +21,7 @@ export const DATA = {
       "16yo Vietnamese dev • Building in public on X • Student → Tech Entrepreneur",
     RESUME: "https://caothong.is-a.dev",
     EMAIL: "mailto:caothongdev@gmail.com",
-    GITHUB: "https://github.com/caothong",
+    GITHUB: "https://github.com/caothongdev",
     LINKEDIN: "https://www.linkedin.com/in/caothongdev",
     YOUTUBE: "https://youtube.com/@caothongdev",
     X: "https://x.com/caothongdev",
