@@ -58,7 +58,7 @@ function BooksSection() {
                         rel="noopener noreferrer"
                         className="flex items-center gap-1 hover:underline"
                       >
-                        {book.external_url ? 'Xem chi tiết' : 'Read summary'}{' '}
+                        {book.external_url ? 'View details' : 'Read summary'}{' '}
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           width="18"

@@ -84,7 +84,7 @@ export default function NewBlog() {
 
       blogManager.addBlog(formData.title, blogData);
       logActivity.blogCreated(formData.title);
-      alert("Blog đã được tạo thành công!");
+      alert("Blog created successfully!");
       router.push("/admin/blogs");
     } catch (error: any) {
       alert("Lỗi: " + error.message);
@@ -144,7 +144,7 @@ export default function NewBlog() {
         </Link>
         
         <div>
-          <h1 className="text-3xl font-bold">Tạo blog mới</h1>
+          <h1 className="text-3xl font-bold">Create new blog</h1>
           <p className="text-muted-foreground">
             Thêm bài blog mới vào portfolio của bạn
           </p>
@@ -177,7 +177,7 @@ export default function NewBlog() {
                   placeholder="Ví dụ: Hành trình học React từ cơ bản đến nâng cao"
                 />
                 <Button type="button" variant="outline" onClick={generateSlug} disabled={!formData.title}>
-                  Tạo link
+                  Create link
                 </Button>
               </div>
               {errors.title && <p className="text-red-500 text-xs mt-1">{errors.title}</p>}

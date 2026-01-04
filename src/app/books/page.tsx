@@ -70,13 +70,13 @@ export default function BooksPage() {
               📚 BOOK SUMMARIES
             </span>
             <h1 className="text-5xl md:text-7xl font-black leading-tight mb-6">
-              Sách Đã Đọc <br />
+              Books I've Read <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-black to-gray-800" style={{ WebkitTextStroke: '2px black', color: 'black' }}>
-                & Tóm Tắt
+                & Summaries
               </span>
             </h1>
             <p className="text-xl md:text-2xl text-gray-600 font-['Patrick_Hand',_cursive]">
-              Những cuốn sách tôi đã đọc, tóm tắt lại và chia sẻ những bài học quý giá.
+              Books I've read, summarized, and shared with valuable lessons learned.
             </p>
           </div>
         </div>
@@ -94,7 +94,7 @@ export default function BooksPage() {
                   : 'bg-white text-black hover:bg-gray-100'
               }`}
             >
-              Tất cả
+              All
             </button>
             {categories.map((category) => (
               <button
@@ -122,7 +122,7 @@ export default function BooksPage() {
             </div>
           ) : filteredBooks.length === 0 ? (
             <div className="text-center py-20">
-              <p className="text-2xl font-bold">Chưa có sách nào trong danh mục này.</p>
+              <p className="text-2xl font-bold">No books in this category yet.</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

@@ -105,21 +105,21 @@ export function calculateReadingTime(text: string): number {
  */
 export function formatReadingTime(minutes: number): string {
   if (minutes === 1) {
-    return "1 phút đọc";
+    return "1 min read";
   }
   
   if (minutes < 60) {
-    return `${minutes} phút đọc`;
+    return `${minutes} min read`;
   }
   
   const hours = Math.floor(minutes / 60);
   const remainingMinutes = minutes % 60;
   
   if (remainingMinutes === 0) {
-    return hours === 1 ? "1 giờ đọc" : `${hours} giờ đọc`;
+    return hours === 1 ? "1 hour read" : `${hours} hours read`;
   }
   
-  return `${hours} giờ ${remainingMinutes} phút đọc`;
+  return `${hours}h ${remainingMinutes}m read`;
 }
 
 /**
@@ -140,18 +140,18 @@ export function getReadingTime(content: string): {
  * Format view count for display
  */
 export function formatViewCount(count: number): string {
-  if (count === 0) return "Chưa có lượt xem";
-  if (count === 1) return "1 lượt xem";
+  if (count === 0) return "No views yet";
+  if (count === 1) return "1 view";
   
   if (count < 1000) {
-    return `${count} lượt xem`;
+    return `${count} views`;
   }
   
   if (count < 1000000) {
     const thousands = (count / 1000).toFixed(1);
-    return `${thousands}K lượt xem`;
+    return `${thousands}K views`;
   }
   
   const millions = (count / 1000000).toFixed(1);
-  return `${millions}M lượt xem`;
+  return `${millions}M views`;
 }

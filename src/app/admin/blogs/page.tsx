@@ -81,7 +81,7 @@ export default function BlogsManagement() {
     try {
       blogManager.deleteBlog(blogToDelete);
       loadBlogs();
-      toast.success("Blog đã được xóa thành công!");
+      toast.success("Blog has been deleted successfully!");
       
       // Log activity
       logActivity.blogDeleted(blogToDelete);
@@ -160,9 +160,9 @@ export default function BlogsManagement() {
     <div className="space-y-6">
       <div className="flex justify-between items-start">
         <div>
-          <h1 className="text-3xl font-bold">Quản lý Blog</h1>
+          <h1 className="text-3xl font-bold">Manage Blogs</h1>
           <p className="text-muted-foreground">
-            Tạo, chỉnh sửa và quản lý các bài blog của bạn
+            Create, edit and manage your blog posts
           </p>
           <div className="flex items-center gap-4 mt-2 text-sm text-muted-foreground">
             <span>📊 Tổng: {Object.keys(blogs).length}</span>
@@ -195,7 +195,7 @@ export default function BlogsManagement() {
           <Link href="/admin/blogs/new">
             <Button>
               <Plus className="w-4 h-4 mr-2" />
-              Tạo blog mới
+              Create new blog
             </Button>
           </Link>
         </div>
@@ -300,7 +300,7 @@ export default function BlogsManagement() {
                   </Button>
                   
                   <Link href={`/admin/blogs/edit/${encodeURIComponent(key)}`}>
-                    <Button variant="ghost" size="sm" title="Chỉnh sửa">
+                    <Button variant="ghost" size="sm" title="Edit">
                       <Edit className="w-4 h-4" />
                     </Button>
                   </Link>
@@ -327,27 +327,27 @@ export default function BlogsManagement() {
             <div className="text-center">
               {searchQuery || statusFilter !== "all" ? (
                 <>
-                  <h3 className="text-lg font-semibold">Không tìm thấy blog nào</h3>
+                  <h3 className="text-lg font-semibold">No blogs found</h3>
                   <p className="text-muted-foreground mt-2 mb-4">
-                    Thử thay đổi từ khóa tìm kiếm hoặc bộ lọc
+                    Try changing your search keywords or filters
                   </p>
                   <Button variant="outline" onClick={() => {
                     setSearchQuery("");
                     setStatusFilter("all");
                   }}>
-                    Xóa bộ lọc
+                    Clear filters
                   </Button>
                 </>
               ) : (
                 <>
-                  <h3 className="text-lg font-semibold">Chưa có blog nào</h3>
+                  <h3 className="text-lg font-semibold">No blogs yet</h3>
                   <p className="text-muted-foreground mt-2 mb-4">
-                    Hãy tạo blog đầu tiên của bạn
+                    Let's create your first blog
                   </p>
                   <Link href="/admin/blogs/new">
                     <Button>
                       <Plus className="w-4 h-4 mr-2" />
-                      Tạo blog đầu tiên
+                      Create first blog
                     </Button>
                   </Link>
                 </>
@@ -371,10 +371,10 @@ export default function BlogsManagement() {
         open={deleteDialogOpen}
         onOpenChange={setDeleteDialogOpen}
         onConfirm={confirmDelete}
-        title="Xóa blog"
-        description="Bạn có chắc muốn xóa blog này? Hành động này không thể hoàn tác."
-        confirmText="Xóa"
-        cancelText="Hủy"
+        title="Delete blog"
+        description="Are you sure you want to delete this blog? This action cannot be undone."
+        confirmText="Delete"
+        cancelText="Cancel"
         variant="destructive"
       />
     </div>

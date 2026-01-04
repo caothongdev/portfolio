@@ -84,7 +84,7 @@ export default function SettingsPage() {
         <div>
           <h1 className="text-3xl font-bold">Cài đặt</h1>
           <p className="text-muted-foreground mt-1">
-            Quản lý bảo mật và cài đặt tài khoản admin
+            Manage security and admin account settings
           </p>
         </div>
         <Link href="/admin">
@@ -258,7 +258,7 @@ export default function SettingsPage() {
               ) : (
                 <>
                   <Save className="w-4 h-4 mr-2" />
-                  Lưu thay đổi
+                  Save changes
                 </>
               )}
             </Button>
@@ -278,7 +278,7 @@ export default function SettingsPage() {
           <ul className="space-y-2 text-sm">
             <li className="flex items-start gap-2">
               <div className="w-1.5 h-1.5 rounded-full bg-green-500 mt-1.5" />
-              <span><strong>Mã hóa SHA-256:</strong> Mật khẩu được hash trước khi lưu trữ</span>
+              <span><strong>SHA-256 Encryption:</strong> Passwords are hashed before storage</span>
             </li>
             <li className="flex items-start gap-2">
               <div className="w-1.5 h-1.5 rounded-full bg-green-500 mt-1.5" />

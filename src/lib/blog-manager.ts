@@ -83,7 +83,7 @@ export class BlogManager {
     
     // Check if title already exists
     if (blogs[title]) {
-      throw new Error('Blog với tiêu đề này đã tồn tại!');
+      throw new Error('A blog with this title already exists!');
     }
     
     const newBlog: BlogData = {
@@ -102,12 +102,12 @@ export class BlogManager {
     const blogs = this.getBlogs();
     
     if (!blogs[oldTitle]) {
-      throw new Error('Không tìm thấy blog để cập nhật!');
+      throw new Error('Blog not found for update!');
     }
     
     // If title changed, check for conflicts
     if (oldTitle !== newTitle && blogs[newTitle]) {
-      throw new Error('Tiêu đề mới đã tồn tại!');
+      throw new Error('New title already exists!');
     }
     
     const updatedBlog: BlogData = {
@@ -131,7 +131,7 @@ export class BlogManager {
     const blogs = this.getBlogs();
     
     if (!blogs[title]) {
-      throw new Error('Không tìm thấy blog để xóa!');
+      throw new Error('Blog not found for deletion!');
     }
     
     delete blogs[title];
@@ -201,7 +201,7 @@ export class BlogManager {
       return this.saveBlogs(importedBlogs);
     } catch (error) {
       console.error('Error importing blogs:', error);
-      throw new Error('File JSON không hợp lệ!');
+      throw new Error('Invalid JSON file!');
     }
   }
 

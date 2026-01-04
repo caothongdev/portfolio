@@ -48,7 +48,7 @@ export default function NewBookPage() {
       }
     } catch (error) {
       console.error('Error creating book:', error);
-      alert('Có lỗi xảy ra khi tạo sách');
+      alert('An error occurred while creating the book');
     } finally {
       setLoading(false);
     }
@@ -89,8 +89,8 @@ export default function NewBookPage() {
           </Button>
         </Link>
         <div>
-          <h1 className="text-3xl font-bold">Thêm Sách Mới</h1>
-          <p className="text-muted-foreground">Tạo tóm tắt sách mới</p>
+          <h1 className="text-3xl font-bold">Create New Book</h1>
+          <p className="text-muted-foreground">Create new book summary</p>
         </div>
       </div>
 
@@ -287,10 +287,10 @@ export default function NewBookPage() {
             {/* Submit Buttons */}
             <div className="flex gap-4 pt-4">
               <Button type="submit" disabled={loading}>
-                {loading ? 'Đang lưu...' : 'Tạo Sách'}
+                {loading ? 'Saving...' : 'Create Book'}
               </Button>
               <Link href="/admin/books">
-                <Button type="button" variant="outline">Hủy</Button>
+                <Button type="button" variant="outline">Cancel</Button>
               </Link>
             </div>
           </CardContent>

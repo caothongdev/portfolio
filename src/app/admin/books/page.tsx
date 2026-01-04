@@ -123,18 +123,18 @@ export default function BooksManagement() {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold">Quản Lý Sách</h1>
-          <p className="text-muted-foreground">Quản lý tóm tắt sách của bạn</p>
+          <h1 className="text-3xl font-bold">Manage Books</h1>
+          <p className="text-muted-foreground">Manage your book summaries</p>
         </div>
         <div className="flex gap-2">
           <Button variant="outline" onClick={loadBooks}>
             <RefreshCw className="w-4 h-4 mr-2" />
-            Làm mới
+            Refresh
           </Button>
           <Link href="/admin/books/new">
             <Button>
               <Plus className="w-4 h-4 mr-2" />
-              Thêm Sách Mới
+              Add New Book
             </Button>
           </Link>
         </div>
@@ -144,7 +144,7 @@ export default function BooksManagement() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">Tổng số sách</CardTitle>
+            <CardTitle className="text-sm font-medium">Total Books</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{stats.total}</div>
@@ -152,15 +152,15 @@ export default function BooksManagement() {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">Đã xuất bản</CardTitle>
+            <CardTitle className="text-sm font-medium">Published</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-green-600">{stats.published}</div>
+            <div className="text-2xl font-bold">{stats.published}</div>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">Nháp</CardTitle>
+            <CardTitle className="text-sm font-medium">Draft</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-orange-600">{stats.draft}</div>
@@ -171,7 +171,7 @@ export default function BooksManagement() {
       {/* Filters */}
       <Card>
         <CardHeader>
-          <CardTitle>Bộ lọc</CardTitle>
+          <CardTitle>Filters</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex flex-col md:flex-row gap-4">
@@ -179,7 +179,7 @@ export default function BooksManagement() {
               <SearchBar
                 onSearch={setSearchQuery}
                 defaultValue={searchQuery}
-                placeholder="Tìm kiếm theo tên sách, tác giả..."
+                placeholder="Search by book title, author..."
               />
             </div>
             <div className="flex gap-2">
@@ -187,19 +187,19 @@ export default function BooksManagement() {
                 variant={statusFilter === 'all' ? 'default' : 'outline'}
                 onClick={() => setStatusFilter('all')}
               >
-                Tất cả
+                All
               </Button>
               <Button
                 variant={statusFilter === 'published' ? 'default' : 'outline'}
                 onClick={() => setStatusFilter('published')}
               >
-                Đã xuất bản
+                Published
               </Button>
               <Button
                 variant={statusFilter === 'draft' ? 'default' : 'outline'}
                 onClick={() => setStatusFilter('draft')}
               >
-                Nháp
+                Draft
               </Button>
             </div>
           </div>
@@ -209,17 +209,17 @@ export default function BooksManagement() {
       {/* Books List */}
       <Card>
         <CardHeader>
-          <CardTitle>Danh sách sách ({filteredBooks.length})</CardTitle>
+          <CardTitle>Books List ({filteredBooks.length})</CardTitle>
           <CardDescription>
-            Hiển thị {paginatedBooks.length} / {filteredBooks.length} sách
+            Showing {paginatedBooks.length} / {filteredBooks.length} books
           </CardDescription>
         </CardHeader>
         <CardContent>
           {isLoading ? (
-            <div className="text-center py-8">Đang tải...</div>
+            <div className="text-center py-8">Loading...</div>
           ) : paginatedBooks.length === 0 ? (
             <div className="text-center py-8 text-muted-foreground">
-              Không tìm thấy sách nào.
+              No books found.
             </div>
           ) : (
             <div className="space-y-4">
@@ -276,7 +276,7 @@ export default function BooksManagement() {
                           onClick={() => togglePublish(book.slug, book.published)}
                           className={book.published ? 'text-green-600' : 'text-orange-600'}
                         >
-                          {book.published ? 'Công khai' : 'Nháp'}
+                          {book.published ? 'Published' : 'Draft'}
                         </Button>
                         <Button
                           variant="outline"
@@ -314,8 +314,8 @@ export default function BooksManagement() {
         open={deleteDialogOpen}
         onOpenChange={setDeleteDialogOpen}
         onConfirm={confirmDelete}
-        title="Xóa sách?"
-        description="Bạn có chắc chắn muốn xóa sách này? Hành động này không thể hoàn tác."
+        title="Delete book?"
+        description="Are you sure you want to delete this book? This action cannot be undone."
       />
     </div>
   );

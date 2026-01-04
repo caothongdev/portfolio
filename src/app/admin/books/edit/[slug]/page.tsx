@@ -134,7 +134,7 @@ export default function EditBookPage() {
           </Button>
         </Link>
         <div>
-          <h1 className="text-3xl font-bold">Chỉnh Sửa Sách</h1>
+          <h1 className="text-3xl font-bold">Edit Book</h1>
           <p className="text-muted-foreground">Cập nhật thông tin sách</p>
         </div>
       </div>
@@ -332,10 +332,10 @@ export default function EditBookPage() {
             {/* Submit Buttons */}
             <div className="flex gap-4 pt-4">
               <Button type="submit" disabled={loading}>
-                {loading ? 'Đang lưu...' : 'Cập Nhật Sách'}
+                {loading ? 'Saving...' : 'Update Book'}
               </Button>
               <Link href="/admin/books">
-                <Button type="button" variant="outline">Hủy</Button>
+                <Button type="button" variant="outline">Cancel</Button>
               </Link>
             </div>
           </CardContent>

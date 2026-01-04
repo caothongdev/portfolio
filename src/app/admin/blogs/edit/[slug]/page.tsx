@@ -202,7 +202,7 @@ export default function EditBlog() {
         </Link>
         
         <div>
-          <h1 className="text-3xl font-bold">Chỉnh sửa blog</h1>
+          <h1 className="text-3xl font-bold">Edit blog</h1>
           <p className="text-muted-foreground">
             Cập nhật thông tin bài blog: {originalTitle}
           </p>
@@ -241,7 +241,7 @@ export default function EditBlog() {
               {errors.title && <p className="text-red-500 text-xs mt-1">{errors.title}</p>}
               {formData.title !== originalTitle && (
                 <p className="text-yellow-600 text-xs mt-1">
-                  ⚠️ Thay đổi tiêu đề sẽ tạo blog mới và xóa blog cũ
+                  ⚠️ Changing title will create new blog and delete old one
                 </p>
               )}
             </div>
@@ -453,7 +453,7 @@ export default function EditBlog() {
               
               <Link href="/admin/blogs">
                 <Button variant="outline" type="button" disabled={isLoading}>
-                  Hủy
+                  Cancel
                 </Button>
               </Link>
             </div>

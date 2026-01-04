@@ -25,7 +25,7 @@ export default function AdminError({
         <div className="space-y-2">
           <h2 className="text-2xl font-bold">Lỗi Admin Panel</h2>
           <p className="text-muted-foreground">
-            Có lỗi xảy ra trong quá trình quản lý. Vui lòng thử lại.
+            An error occurred during management. Please try again.
           </p>
           {error.message && (
             <p className="text-sm text-destructive/80 font-mono bg-destructive/10 p-3 rounded">

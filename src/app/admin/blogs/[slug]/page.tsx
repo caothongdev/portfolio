@@ -108,21 +108,21 @@ export default function BlogDetail() {
         <Link href="/admin/blogs">
           <Button variant="outline" size="sm">
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Quay lại
+            Back
           </Button>
         </Link>
         
         <div className="flex gap-2">
           <Link href={`/admin/blogs/edit/${encodeURIComponent(blogTitle)}`}>
             <Button variant="outline" size="sm">
-              Chỉnh sửa
+              Edit
             </Button>
           </Link>
           
           <Button variant="outline" size="sm" asChild>
             <a href={blog.LINK} target="_blank" rel="noopener noreferrer">
               <ExternalLink className="w-4 h-4 mr-2" />
-              Xem bài gốc
+              View original
             </a>
           </Button>
         </div>
@@ -200,9 +200,9 @@ export default function BlogDetail() {
             />
           ) : (
             <div className="text-center py-12 text-muted-foreground">
-              <p>Chưa có nội dung chi tiết cho blog này.</p>
+              <p>No detailed content for this blog yet.</p>
               <p className="text-sm mt-2">
-                Hãy <Link href={`/admin/blogs/edit/${encodeURIComponent(blogTitle)}`} className="text-blue-600 underline">chỉnh sửa blog</Link> để thêm nội dung.
+                Please <Link href={`/admin/blogs/edit/${encodeURIComponent(blogTitle)}`} className="text-blue-600 underline">edit the blog</Link> to add content.
               </p>
             </div>
           )}
