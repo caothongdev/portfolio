@@ -33,8 +33,8 @@ export default function AdminLoginPage() {
         setPassword("");
       } else if (result?.ok) {
         toast.success("Login successful!");
-        router.push(callbackUrl);
-        router.refresh();
+        // Use window.location for hard redirect to ensure middleware runs
+        window.location.href = callbackUrl;
       }
     } catch (error) {
       toast.error("An error occurred!");

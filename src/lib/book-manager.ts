@@ -1,4 +1,4 @@
-import { supabase } from './supabase';
+import { supabaseAdmin } from './supabase';
 import type { Book, BookFormData } from '@/types';
 
 export class BookManager {
@@ -14,7 +14,7 @@ export class BookManager {
   // Get all books (with optional filter for published only)
   async getBooks(publishedOnly: boolean = false): Promise<Book[]> {
     try {
-      let query = supabase
+      let query = supabaseAdmin
         .from('books')
         .select('*')
         .order('created_at', { ascending: false });
@@ -36,7 +36,7 @@ export class BookManager {
   // Get a single book by slug
   async getBookBySlug(slug: string): Promise<Book | null> {
     try {
-      const { data, error } = await supabase
+      const { data, error } = await supabaseAdmin
         .from('books')
         .select('*')
         .eq('slug', slug)
@@ -53,7 +53,7 @@ export class BookManager {
   // Get books by category
   async getBooksByCategory(category: string): Promise<Book[]> {
     try {
-      const { data, error } = await supabase
+      const { data, error } = await supabaseAdmin
         .from('books')
         .select('*')
         .eq('category', category)
@@ -71,7 +71,7 @@ export class BookManager {
   // Get books by tag
   async getBooksByTag(tag: string): Promise<Book[]> {
     try {
-      const { data, error } = await supabase
+      const { data, error } = await supabaseAdmin
         .from('books')
         .select('*')
         .contains('tags', [tag])
@@ -98,7 +98,7 @@ export class BookManager {
         throw new Error('A book with this title already exists!');
       }
 
-      const { data, error } = await supabase
+      const { data, error } = await supabaseAdmin
         .from('books')
         .insert([{ ...bookData, slug }])
         .select()
@@ -129,7 +129,7 @@ export class BookManager {
         }
       }
 
-      const { data, error } = await supabase
+      const { data, error } = await supabaseAdmin
         .from('books')
         .update(updateData)
         .eq('slug', slug)
@@ -147,7 +147,7 @@ export class BookManager {
   // Delete a book
   async deleteBook(slug: string): Promise<boolean> {
     try {
-      const { error } = await supabase
+      const { error } = await supabaseAdmin
         .from('books')
         .delete()
         .eq('slug', slug);
@@ -163,7 +163,7 @@ export class BookManager {
   // Search books
   async searchBooks(query: string): Promise<Book[]> {
     try {
-      const { data, error } = await supabase
+      const { data, error } = await supabaseAdmin
         .from('books')
         .select('*')
         .or(`title.ilike.%${query}%,author.ilike.%${query}%,summary.ilike.%${query}%`)
@@ -181,7 +181,7 @@ export class BookManager {
   // Get all unique categories
   async getCategories(): Promise<string[]> {
     try {
-      const { data, error } = await supabase
+      const { data, error } = await supabaseAdmin
         .from('books')
         .select('category')
         .not('category', 'is', null);
@@ -199,7 +199,7 @@ export class BookManager {
   // Get all unique tags
   async getTags(): Promise<string[]> {
     try {
-      const { data, error } = await supabase
+      const { data, error } = await supabaseAdmin
         .from('books')
         .select('tags');
 
@@ -220,7 +220,7 @@ export class BookManager {
       const book = await this.getBookBySlug(slug);
       if (!book) throw new Error('Book not found');
 
-      const { data, error } = await supabase
+      const { data, error } = await supabaseAdmin
         .from('books')
         .update({ published: !book.published })
         .eq('slug', slug)

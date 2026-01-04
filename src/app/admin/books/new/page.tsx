@@ -23,6 +23,7 @@ export default function NewBookPage() {
     rating: 0,
     key_takeaways: [] as string[],
     reading_date: '',
+    external_url: '',
     published: false,
   });
   const [tagInput, setTagInput] = useState('');
@@ -137,6 +138,23 @@ export default function NewBookPage() {
                 onChange={(url) => setFormData({ ...formData, cover_image: url })}
                 onRemove={() => setFormData({ ...formData, cover_image: '' })}
               />
+            </div>
+
+            {/* External URL */}
+            <div>
+              <label className="block text-sm font-medium mb-2">
+                Liên kết đến trang web sách riêng
+              </label>
+              <input
+                type="url"
+                value={formData.external_url}
+                onChange={(e) => setFormData({ ...formData, external_url: e.target.value })}
+                className="w-full px-3 py-2 border rounded-md"
+                placeholder="https://your-book-website.com/book-title"
+              />
+              <p className="text-xs text-muted-foreground mt-1">
+                Nếu để trống, sẽ sử dụng trang chi tiết nội bộ. Nếu điền URL, người đọc sẽ được chuyển đến trang web riêng của cuốn sách.
+              </p>
             </div>
 
             {/* Category */}

@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
 import { Outfit } from "next/font/google";
 import { Toaster } from "sonner";
+import { SessionProvider } from "@/components/providers/session-provider";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -78,7 +79,9 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          {children}
+          <SessionProvider>
+            {children}
+          </SessionProvider>
           <Toaster position="top-right" richColors closeButton />
         </ThemeProvider>
 

@@ -256,7 +256,11 @@ export default function BooksManagement() {
                         )}
                       </div>
                       <div className="flex gap-2 flex-shrink-0">
-                        <Link href={`/books/${book.slug}`} target="_blank">
+                        <Link 
+                          href={book.external_url || `/books/${book.slug}`} 
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
                           <Button variant="outline" size="sm">
                             <Eye className="w-4 h-4" />
                           </Button>

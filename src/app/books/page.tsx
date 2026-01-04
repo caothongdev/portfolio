@@ -129,7 +129,9 @@ export default function BooksPage() {
               {filteredBooks.map((book) => (
                 <Link
                   key={book.id}
-                  href={`/books/${book.slug}`}
+                  href={book.external_url || `/books/${book.slug}`}
+                  target={book.external_url ? "_blank" : undefined}
+                  rel={book.external_url ? "noopener noreferrer" : undefined}
                   className="group block"
                 >
                   <div className="bg-white border-4 border-black p-6 transition-all hover:-translate-y-1 hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
@@ -186,7 +188,7 @@ export default function BooksPage() {
 
                     {/* Read More Button */}
                     <div className="mt-6 flex items-center font-bold text-black group-hover:text-gray-700">
-                      Đọc tóm tắt
+                      {book.external_url ? 'Xem chi tiết' : 'Đọc tóm tắt'}
                       <span className="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform">
                         arrow_forward
                       </span>

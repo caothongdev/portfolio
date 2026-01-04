@@ -55,22 +55,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     }),
   ],
   callbacks: {
-    authorized: async ({ auth, request }) => {
-      const { pathname } = request.nextUrl;
-      
-      // Allow access to login page and API routes
-      if (pathname === '/admin/login' || pathname.startsWith('/api/')) {
-        return true;
-      }
-      
-      // Protect /admin routes
-      if (pathname.startsWith('/admin')) {
-        return !!auth?.user && auth.user.role === 'admin';
-      }
-      
-      // Allow all other routes
-      return true;
-    },
     async jwt({ token, user }) {
       if (user) {
         token.id = user.id;

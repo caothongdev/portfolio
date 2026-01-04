@@ -53,12 +53,12 @@ function BooksSection() {
                     </p>
                     <p className="flex items-center gap-1 text-sm">
                       <Link
-                        href={`/books/${book.slug}`}
+                        href={book.external_url || `/books/${book.slug}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-1"
+                        className="flex items-center gap-1 hover:underline"
                       >
-                        Read summary{' '}
+                        {book.external_url ? 'Xem chi tiết' : 'Read summary'}{' '}
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           width="18"

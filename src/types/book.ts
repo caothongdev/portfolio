@@ -11,6 +11,7 @@ export interface Book {
   rating?: number;
   key_takeaways?: string[];
   reading_date?: string;
+  external_url?: string; // Link to external book review website
   published: boolean;
   created_at: string;
   updated_at: string;
@@ -27,5 +28,6 @@ export interface BookFormData {
   rating?: number;
   key_takeaways?: string[];
   reading_date?: string;
+  external_url?: string; // Link to external book review website
   published?: boolean;
 }
