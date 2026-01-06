@@ -31,7 +31,7 @@ export function MusicPlayer({ playlist = [], isVisible = true, onClose }: MusicP
   const defaultPlaylist: Song[] = [
     {
       title: 'In The Pool',
-      artist: 'Artist Name',
+      artist: 'Kensuke Ushio',
       url: '/music/sample.mp3',
     },
   ];
