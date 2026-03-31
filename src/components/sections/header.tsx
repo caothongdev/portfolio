@@ -1,6 +1,10 @@
+"use client";
+
 import { Github, Linkedin, Mail, Youtube, Facebook, Instagram, Video } from "lucide-react";
 import { MovingElement } from "../navbar";
 import Image from "next/image";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
 
 // Custom X (Twitter) icon
 const XIcon = () => (
@@ -15,15 +19,25 @@ const TikTokIcon = ({ className }: { className?: string }) => (
 );
 
 export function Header({ data }: { data: Record<string, string> }) {
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.2 });
+  
   const handleChange = (url: string) => {
     window.open(url, "_blank");
   };
 
+  const ease: [number, number, number, number] = [0.25, 0.1, 0.25, 1.0];
+
   return (
-    <section className="pt-12">
+    <section ref={ref} className="pt-12">
       <div className="flex flex-col md:flex-row items-start md:items-center gap-8">
         {/* Avatar với hiệu ứng đảo màu */}
-        <div className="relative w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-primary/20 shadow-xl">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8, rotate: -6 }}
+          animate={isInView ? { opacity: 1, scale: 1, rotate: 0 } : {}}
+          transition={{ duration: 0.7, ease }}
+          className="relative w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-primary/20 shadow-xl"
+        >
           <Image
             src="/images/avatar.png"
             alt={data.NAME || "Avatar"}
@@ -33,9 +47,14 @@ export function Header({ data }: { data: Record<string, string> }) {
             priority
             sizes="(max-width: 768px) 128px, 160px"
           />
-        </div>
+        </motion.div>
 
-        <div className="flex-1 space-y-2">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.2, ease }}
+          className="flex-1 space-y-2"
+        >
           <p className="font-normal text-muted-foreground text-base">
             hi there👋, I&apos;m
           </p>
@@ -52,7 +71,12 @@ export function Header({ data }: { data: Record<string, string> }) {
             </h2>
           </div>
 
-          <div className="flex items-center gap-4 text-sm flex-wrap">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5, delay: 0.4, ease }}
+            className="flex items-center gap-4 text-sm flex-wrap"
+          >
             {/* Primary CTA - X/Twitter */}
             <button
               onClick={() => handleChange(data.X)}
@@ -107,8 +131,8 @@ export function Header({ data }: { data: Record<string, string> }) {
                 <TikTokIcon />
               </MovingElement>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );

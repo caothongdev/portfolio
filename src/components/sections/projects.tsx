@@ -1,5 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import {
+  SectionHeading,
+  StaggerContainer,
+  StaggerItem,
+  ScrollReveal,
+} from "@/components/ui/scroll-reveal";
 
 interface IProjectData {
   LIVE_PREVIEW?: string;
@@ -12,13 +18,17 @@ interface IProjectData {
 export function Projects({ data }: { data: Record<string, IProjectData> }) {
   return (
     <div id="projects" className="py-10">
-      <h2 className="font-medium text-primary/90 text-base">projects.</h2>
+      <SectionHeading>projects.</SectionHeading>
 
-      <ul className="flex flex-col gap-12 mt-4 font-normal text-primary/90 text-base">
+      <StaggerContainer
+        as="ul"
+        className="flex flex-col gap-12 mt-4 font-normal text-primary/90 text-base"
+        staggerDelay={0.14}
+      >
         {Object.entries(data)
           .slice(0, 3)
           .map(([key, value]) => (
-            <li key={key} className="cursor-target">
+            <StaggerItem key={key} preset="borderSlide" as="li" className="cursor-target">
               <div className="pl-4 border-muted-foreground hover:border-primary border-l size-full transition-all duration-300">
                 <div className="flex justify-between items-start">
                   <div>
@@ -64,11 +74,12 @@ export function Projects({ data }: { data: Record<string, IProjectData> }) {
                   ))}
                 </ul>
               </div>
-            </li>
+            </StaggerItem>
           ))}
-      </ul>
+      </StaggerContainer>
 
-      <div className="flex justify-center mt-8">
+      <ScrollReveal delay={0.3}>
+        <div className="flex justify-center mt-8">
         <Link
           href={"/projects"}
           className="inline-flex justify-center items-center bg-background hover:bg-accent disabled:opacity-50 shadow-sm px-4 py-2 border border-input rounded-md focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring h-9 font-medium text-muted-foreground text-sm whitespace-nowrap transition-colors hover:text-accent-foreground cursor-target disabled:pointer-events-none"
@@ -76,6 +87,7 @@ export function Projects({ data }: { data: Record<string, IProjectData> }) {
           View all projects
         </Link>
       </div>
+      </ScrollReveal>
     </div>
   );
 }

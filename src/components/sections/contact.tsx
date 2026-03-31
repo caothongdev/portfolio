@@ -3,6 +3,11 @@
 import { useState } from "react";
 import { Github, Linkedin, Mail, Youtube, Facebook, Instagram, Send, Sparkles, MessageCircle, Lightbulb } from "lucide-react";
 import Link from "next/link";
+import {
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/ui/scroll-reveal";
 
 // Custom X (Twitter) icon
 const XIcon = ({ className }: { className?: string }) => (
@@ -212,29 +217,35 @@ export function Contact({ data }: { data: Record<string, string> }) {
   return (
     <section className="py-16 space-y-12">
       {/* Section Header */}
-      <div className="text-center space-y-3">
-        <h2 className="text-3xl sm:text-4xl font-bold">Let's Build Together</h2>
-        <p className="text-gray-400 max-w-lg mx-auto">
-          Whether you want to follow my journey, collaborate on a project, or just chat about tech and business.
-        </p>
-      </div>
+      <ScrollReveal>
+        <div className="text-center space-y-3">
+          <h2 className="text-3xl sm:text-4xl font-bold">Let's Build Together</h2>
+          <p className="text-gray-400 max-w-lg mx-auto">
+            Whether you want to follow my journey, collaborate on a project, or just chat about tech and business.
+          </p>
+        </div>
+      </ScrollReveal>
 
       {/* Newsletter */}
-      <Newsletter />
+      <ScrollReveal delay={0.1}>
+        <Newsletter />
+      </ScrollReveal>
 
       {/* Connect Options */}
-      <div className="grid sm:grid-cols-3 gap-4">
+      <StaggerContainer className="grid sm:grid-cols-3 gap-4" staggerDelay={0.1}>
         {connectOptions.map((option) => (
-          <ConnectCard
-            key={option.title}
-            option={option}
-            onClick={() => handleChange(option.url)}
-          />
+          <StaggerItem key={option.title} preset="scaleUp">
+            <ConnectCard
+              option={option}
+              onClick={() => handleChange(option.url)}
+            />
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerContainer>
 
       {/* Social Links */}
-      <div className="text-center space-y-4">
+      <ScrollReveal delay={0.15}>
+        <div className="text-center space-y-4">
         <p className="text-sm text-gray-500">Or find me on other platforms</p>
         <div className="flex justify-center items-center gap-4">
           {[
@@ -256,14 +267,17 @@ export function Contact({ data }: { data: Record<string, string> }) {
             </Link>
           ))}
         </div>
-      </div>
+        </div>
+      </ScrollReveal>
 
       {/* Footer note */}
-      <div className="text-center pt-4">
-        <p className="text-gray-500 text-sm">
-          ⚡ Usually respond within 24 hours
-        </p>
-      </div>
+      <ScrollReveal delay={0.2}>
+        <div className="text-center pt-4">
+          <p className="text-gray-500 text-sm">
+            ⚡ Usually respond within 24 hours
+          </p>
+        </div>
+      </ScrollReveal>
     </section>
   );
 }

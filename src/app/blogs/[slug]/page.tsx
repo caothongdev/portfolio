@@ -7,8 +7,9 @@ import { BlogManager } from "@/lib/blog-manager";
 import { BlogData } from "@/types/blog";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { viewCounter, getReadingTime, formatViewCount } from "@/lib/reading-time";
+import { getReadingTime, formatViewCount } from "@/lib/reading-time";
 import { logActivity } from "@/lib/activity-logger";
+import { useViewCount } from "@/hooks/use-view-count";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -19,8 +20,9 @@ export default function BlogDetailPage({ params }: PageProps) {
   const [blog, setBlog] = useState<BlogData | null>(null);
   const [loading, setLoading] = useState(true);
   const [slug, setSlug] = useState<string>("");
-  const [views, setViews] = useState(0);
   const [readingTime, setReadingTime] = useState("");
+  
+  const { count: views } = useViewCount({ slug, increment: true });
 
   useEffect(() => {
     params.then((resolvedParams) => {
@@ -42,14 +44,8 @@ export default function BlogDetailPage({ params }: PageProps) {
         if (blogs[title]) {
           setBlog(blogs[title]);
           
-          // Increment view counter
-          viewCounter.increment(slug);
-          
           // Log blog view activity
           logActivity.blogViewed(title);
-          
-          // Get view count
-          setViews(viewCounter.get(slug));
           
           // Calculate reading time
           const content = blogs[title].CONTENT || blogs[title].DESCRIPTION || "";
@@ -64,14 +60,8 @@ export default function BlogDetailPage({ params }: PageProps) {
           if (foundBlog) {
             setBlog(foundBlog[1]);
             
-            // Increment view counter
-            viewCounter.increment(slug);
-            
             // Log blog view activity
             logActivity.blogViewed(foundBlog[0]);
-            
-            // Get view count
-            setViews(viewCounter.get(slug));
             
             // Calculate reading time
             const content = foundBlog[1].CONTENT || foundBlog[1].DESCRIPTION || "";

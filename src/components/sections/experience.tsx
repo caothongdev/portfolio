@@ -1,5 +1,10 @@
 import { extractDomain } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
+import {
+  SectionHeading,
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/ui/scroll-reveal";
 
 interface IExperienceData {
   WEBSITE: string;
@@ -17,11 +22,15 @@ export function Experience({
 }) {
   return (
     <div id="experience" className="py-10">
-      <h2 className="font-medium text-primary/90 text-base">experience.</h2>
+      <SectionHeading>experience.</SectionHeading>
 
-      <ul className="flex flex-col gap-12 mt-4 font-normal text-primary/90 text-base">
+      <StaggerContainer
+        as="ul"
+        className="flex flex-col gap-12 mt-4 font-normal text-primary/90 text-base"
+        staggerDelay={0.15}
+      >
         {Object.entries(data).map(([key, value]) => (
-          <li key={key} className="cursor-target">
+          <StaggerItem key={key} preset="borderSlide" as="li" className="cursor-target">
             <div className="pl-4 border-muted-foreground hover:border-primary border-l size-full transition-all duration-300">
               <div className="flex sm:flex-row flex-col justify-between items-start">
                 <div>
@@ -67,9 +76,9 @@ export function Experience({
                 ))}
               </ul>
             </div>
-          </li>
+          </StaggerItem>
         ))}
-      </ul>
+      </StaggerContainer>
     </div>
   );
 }

@@ -3,6 +3,11 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import type { Book } from '@/types';
+import {
+  SectionHeading,
+  StaggerContainer,
+  StaggerItem,
+} from '@/components/ui/scroll-reveal';
 
 function BooksSection() {
   const [books, setBooks] = useState<Book[]>([]);
@@ -17,7 +22,6 @@ function BooksSection() {
       const response = await fetch('/api/books?published=true');
       if (response.ok) {
         const data = await response.json();
-        // Get latest 3 books
         setBooks(data.slice(0, 3));
       }
     } catch (error) {
@@ -33,13 +37,17 @@ function BooksSection() {
 
   return (
     <div id="books" className="py-10">
-      <h2 className="font-medium text-primary/90 text-base">books i've read.</h2>
-      <ul className="flex flex-col gap-12 mt-4 font-normal text-primary/90 text-base">
+      <SectionHeading>books i've read.</SectionHeading>
+      <StaggerContainer
+        as="ul"
+        className="flex flex-col gap-12 mt-4 font-normal text-primary/90 text-base"
+        staggerDelay={0.13}
+      >
         {books.length === 0 ? (
           <li className="text-muted-foreground text-sm">No books available yet.</li>
         ) : (
           books.map((book) => (
-            <li key={book.id} className="cursor-target">
+            <StaggerItem key={book.id} preset="borderSlide" as="li" className="cursor-target">
               <div className="pl-4 border-muted-foreground hover:border-primary border-l size-full transition-all duration-300">
                 <div className="flex gap-4 items-start">
                   <div className="flex-1">
@@ -88,10 +96,10 @@ function BooksSection() {
                   </div>
                 </div>
               </div>
-            </li>
+            </StaggerItem>
           ))
         )}
-      </ul>
+      </StaggerContainer>
     </div>
   );
 }

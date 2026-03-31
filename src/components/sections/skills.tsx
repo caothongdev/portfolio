@@ -1,4 +1,10 @@
 import { Bot, Globe, Video, Rocket, BookOpen } from "lucide-react";
+import {
+  SectionHeading,
+  StaggerContainer,
+  StaggerItem,
+  ScrollReveal,
+} from "@/components/ui/scroll-reveal";
 // Custom X (Twitter) icon
 const XIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" className={className || "w-5 h-5"} fill="currentColor">
@@ -43,17 +49,13 @@ const LEARNING_NOW = [
 export function Skills({ data }: { data: Record<string, string[]> }) {
   return (
     <div id="skills" className="py-10">
-      <h2 className="font-medium text-primary/90 text-base">
-        what I build.
-      </h2>
+      <SectionHeading>what I build.</SectionHeading>
 
       {/* Main Skills Cards */}
-      <div className="grid sm:grid-cols-3 gap-4 mt-4">
+      <StaggerContainer className="grid sm:grid-cols-3 gap-4 mt-4" staggerDelay={0.1}>
         {SKILL_CARDS.map((card) => (
-          <div
-            key={card.title}
-            className="cursor-target group p-4 rounded-lg border border-border/50 hover:border-primary/30 transition-all hover:bg-primary/5"
-          >
+          <StaggerItem key={card.title} preset="scaleUp">
+            <div className="cursor-target group p-4 rounded-lg border border-border/50 hover:border-primary/30 transition-all hover:bg-primary/5">
             <div className="flex items-center gap-3 mb-2">
               <div className="text-primary/70 group-hover:text-primary transition-colors">
                 {card.icon}
@@ -73,12 +75,14 @@ export function Skills({ data }: { data: Record<string, string[]> }) {
                 </span>
               ))}
             </div>
-          </div>
+            </div>
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerContainer>
 
       {/* Currently Learning */}
-      <div className="mt-6 flex items-center gap-3 text-sm">
+      <ScrollReveal delay={0.2}>
+        <div className="mt-6 flex items-center gap-3 text-sm">
         <div className="flex items-center gap-2 text-muted-foreground">
           <Rocket className="w-4 h-4" />
           <span>Currently learning:</span>
@@ -93,7 +97,8 @@ export function Skills({ data }: { data: Record<string, string[]> }) {
             </span>
           ))}
         </div>
-      </div>
+        </div>
+      </ScrollReveal>
     </div>
   );
 }
