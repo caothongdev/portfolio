@@ -12,7 +12,7 @@ export default function AdminLoading() {
         {/* Animated text */}
         <div className="space-y-2">
           <p className="text-muted-foreground animate-pulse">
-            Đang tải admin panel...
+            Loading admin panel...
           </p>
           <div className="flex justify-center gap-1">
             <span className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce"></span>

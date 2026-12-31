@@ -188,7 +188,7 @@ export default function BooksPage() {
 
                     {/* Read More Button */}
                     <div className="mt-6 flex items-center font-bold text-black group-hover:text-gray-700">
-                      {book.external_url ? 'Xem chi tiết' : 'Đọc tóm tắt'}
+                      {book.external_url ? 'View details' : 'Read summary'}
                       <span className="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform">
                         arrow_forward
                       </span>
@@ -205,16 +205,16 @@ export default function BooksPage() {
       <section className="py-20 bg-black text-white border-t-4 border-gray-800">
         <div className="container mx-auto px-6 text-center">
           <h2 className="text-4xl font-black mb-6 uppercase text-yellow-300">
-            Gợi Ý Cho Tôi?
+            Book Suggestions?
           </h2>
           <p className="text-xl mb-8 font-['Patrick_Hand',_cursive]">
-            Bạn có cuốn sách hay muốn giới thiệu? Hãy cho tôi biết!
+            Have a great book to recommend? Let me know!
           </p>
           <Link
             href="/#contact"
             className="inline-block bg-yellow-300 text-black font-bold py-4 px-8 border-2 border-white hover:bg-yellow-400 transition shadow-[4px_4px_0px_0px_#fff]"
           >
-            Liên Hệ Ngay
+            Get in Touch
           </Link>
         </div>
       </section>

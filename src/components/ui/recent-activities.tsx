@@ -54,13 +54,13 @@ export function RecentActivities({ limit = 5, showHeader = true }: RecentActivit
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Clock className="h-5 w-5" />
-              Hoạt động gần đây
+              Recent activity
             </CardTitle>
           </CardHeader>
         )}
         <CardContent>
           <div className="text-center py-8 text-muted-foreground">
-            <p>Chưa có hoạt động nào</p>
+            <p>No activity yet</p>
           </div>
         </CardContent>
       </Card>
@@ -73,7 +73,7 @@ export function RecentActivities({ limit = 5, showHeader = true }: RecentActivit
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Clock className="h-5 w-5" />
-            Hoạt động gần đây
+            Recent activity
           </CardTitle>
         </CardHeader>
       )}

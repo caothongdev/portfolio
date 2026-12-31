@@ -144,8 +144,8 @@ export const logActivity = {
   blogCreated: (title: string) => {
     ActivityLogger.getInstance().log({
       type: 'blog_created',
-      title: `Blog "${title}" đã được tạo`,
-      description: 'Tạo blog mới',
+      title: `Blog "${title}" was created`,
+      description: 'Created a new blog post',
       metadata: { blogTitle: title },
     });
   },
@@ -153,8 +153,8 @@ export const logActivity = {
   blogUpdated: (title: string) => {
     ActivityLogger.getInstance().log({
       type: 'blog_updated',
-      title: `Blog "${title}" đã được cập nhật`,
-      description: 'Cập nhật blog',
+      title: `Blog "${title}" was updated`,
+      description: 'Updated blog post',
       metadata: { blogTitle: title },
     });
   },
@@ -162,8 +162,8 @@ export const logActivity = {
   blogDeleted: (title: string) => {
     ActivityLogger.getInstance().log({
       type: 'blog_deleted',
-      title: `Blog "${title}" đã bị xóa`,
-      description: 'Xóa blog',
+      title: `Blog "${title}" was deleted`,
+      description: 'Deleted blog post',
       metadata: { blogTitle: title },
     });
   },
@@ -171,8 +171,8 @@ export const logActivity = {
   blogViewed: (title: string) => {
     ActivityLogger.getInstance().log({
       type: 'blog_viewed',
-      title: `Blog "${title}" đã được xem`,
-      description: 'Xem blog',
+      title: `Blog "${title}" was viewed`,
+      description: 'Viewed blog post',
       metadata: { blogTitle: title },
     });
   },
@@ -180,8 +180,8 @@ export const logActivity = {
   contactSent: (name: string, email: string) => {
     ActivityLogger.getInstance().log({
       type: 'contact_sent',
-      title: `${name} đã gửi tin nhắn`,
-      description: 'Nhận tin nhắn liên hệ mới',
+      title: `${name} sent a message`,
+      description: 'Received a new contact message',
       metadata: { name, email },
     });
   },
@@ -189,32 +189,32 @@ export const logActivity = {
   dataExported: () => {
     ActivityLogger.getInstance().log({
       type: 'export',
-      title: 'Đã xuất dữ liệu backup',
-      description: 'Xuất file backup',
+      title: 'Exported backup data',
+      description: 'Exported backup file',
     });
   },
 
   dataImported: () => {
     ActivityLogger.getInstance().log({
       type: 'import',
-      title: 'Đã nhập dữ liệu từ backup',
-      description: 'Nhập file backup',
+      title: 'Imported data from backup',
+      description: 'Imported backup file',
     });
   },
 
   adminLogin: () => {
     ActivityLogger.getInstance().log({
       type: 'login',
-      title: 'Đăng nhập admin panel',
-      description: 'Đăng nhập thành công',
+      title: 'Logged in to admin panel',
+      description: 'Login successful',
     });
   },
 
   adminLogout: () => {
     ActivityLogger.getInstance().log({
       type: 'logout',
-      title: 'Đăng xuất admin panel',
-      description: 'Đăng xuất',
+      title: 'Logged out of admin panel',
+      description: 'Logged out',
     });
   },
 };
@@ -230,12 +230,12 @@ export function formatActivityTime(timestamp: string): string {
   const diffHours = Math.floor(diffMs / 3600000);
   const diffDays = Math.floor(diffMs / 86400000);
 
-  if (diffMins < 1) return 'Vừa xong';
-  if (diffMins < 60) return `${diffMins} phút trước`;
-  if (diffHours < 24) return `${diffHours} giờ trước`;
-  if (diffDays < 7) return `${diffDays} ngày trước`;
+  if (diffMins < 1) return 'Just now';
+  if (diffMins < 60) return `${diffMins} minute${diffMins === 1 ? '' : 's'} ago`;
+  if (diffHours < 24) return `${diffHours} hour${diffHours === 1 ? '' : 's'} ago`;
+  if (diffDays < 7) return `${diffDays} day${diffDays === 1 ? '' : 's'} ago`;
   
-  return activityDate.toLocaleDateString('vi-VN');
+  return activityDate.toLocaleDateString('en-US');
 }
 
 /**

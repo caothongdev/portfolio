@@ -28,7 +28,7 @@ interface RichTextEditorProps {
 export function RichTextEditor({
   value,
   onChange,
-  placeholder = "Viết nội dung blog của bạn...",
+  placeholder = "Write your blog content...",
 }: RichTextEditorProps) {
   const [showPreview, setShowPreview] = useState(false);
   const [showImageModal, setShowImageModal] = useState(false);
@@ -82,14 +82,14 @@ export function RichTextEditor({
   };
 
   const insertImage = (imageUrl: string, altText: string) => {
-    const imageMarkdown = `![${altText || "Ảnh"}](${imageUrl})`;
+    const imageMarkdown = `![${altText || "Image"}](${imageUrl})`;
     insertAtCursor(imageMarkdown);
     setShowImageModal(false);
   };
 
   const insertLink = () => {
-    const url = prompt("Nhập URL:");
-    const text = prompt("Nhập text hiển thị:") || url;
+    const url = prompt("Enter URL:");
+    const text = prompt("Enter display text:") || url;
     if (url) {
       insertAtCursor(`[${text}](${url})`);
     }
@@ -175,7 +175,7 @@ export function RichTextEditor({
             ) : (
               <Eye className="w-4 h-4" />
             )}
-            {showPreview ? "Chỉnh sửa" : "Xem trước"}
+            {showPreview ? "Edit" : "Preview"}
           </Button>
         </div>
       </div>
@@ -204,7 +204,7 @@ export function RichTextEditor({
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
           <div className="bg-background p-6 rounded-lg max-w-2xl w-full mx-4 max-h-[80vh] overflow-y-auto">
             <div className="flex justify-between items-center mb-4">
-              <h3 className="text-lg font-semibold">Thêm hình ảnh</h3>
+              <h3 className="text-lg font-semibold">Add Image</h3>
               <Button
                 type="button"
                 variant="ghost"
@@ -220,7 +220,7 @@ export function RichTextEditor({
                 insertImage(imageUrl, altText || "")
               }
               onRemove={() => {}}
-              placeholder="Chọn hình ảnh để chèn vào nội dung blog"
+              placeholder="Select an image to insert into the blog content"
             />
           </div>
         </div>

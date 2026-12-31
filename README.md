@@ -6,7 +6,7 @@ Chào mừng đến với repository portfolio cá nhân của tôi! Dự án n�
 
 ## 👨‍💻 Về tôi
 
-Tôi là **Hoàng Cao Thống**, 16 tuổi, đến từ Hậu Giang & Cần Thơ. Là một lập trình viên trẻ với quyết tâm và tham vọng lớn trong việc xây dựng thương hiệu cá nhân thông qua lập trình và kinh doanh.
+Tôi là **Hoàng Cao Thống**, 17 tuổi, đến từ Hậu Giang & Cần Thơ. Là một lập trình viên trẻ với quyết tâm và tham vọng lớn trong việc xây dựng thương hiệu cá nhân thông qua lập trình và kinh doanh.
 
 - 🎯 **Mục tiêu**: Trở thành entrepreneur công nghệ và đạt được tự do tài chính từ sớm
 - 🚀 **Chuyên môn**: Website Development

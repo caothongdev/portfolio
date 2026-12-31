@@ -1,7 +1,7 @@
 {
-  "name": "Hoàng Cao Thống - Portfolio",
+  "name": "Hoang Cao Thong - Portfolio",
   "short_name": "CaoThong",
-  "description": "Lập trình viên trẻ với tham vọng xây dựng thương hiệu cá nhân và tự do tài chính",
+  "description": "Young developer with ambitions to build a personal brand and achieve financial freedom",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
@@ -22,7 +22,7 @@
     }
   ],
   "categories": ["portfolio", "technology", "development"],
-  "lang": "vi",
+  "lang": "en",
   "dir": "ltr",
   "scope": "/",
   "prefer_related_applications": false

@@ -23,7 +23,7 @@ export default function AdminError({
         </div>
         
         <div className="space-y-2">
-          <h2 className="text-2xl font-bold">Lỗi Admin Panel</h2>
+          <h2 className="text-2xl font-bold">Admin Panel Error</h2>
           <p className="text-muted-foreground">
             An error occurred during management. Please try again.
           </p>
@@ -36,14 +36,14 @@ export default function AdminError({
 
         <div className="flex gap-3 justify-center">
           <Button onClick={reset} size="sm">
-            Thử lại
+            Try again
           </Button>
           <Button 
             variant="outline" 
             size="sm"
             onClick={() => window.location.href = "/admin"}
           >
-            Về Admin
+            Back to Admin
           </Button>
         </div>
       </div>

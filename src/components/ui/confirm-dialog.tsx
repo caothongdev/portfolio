@@ -26,10 +26,10 @@ export function ConfirmDialog({
   open,
   onOpenChange,
   onConfirm,
-  title = "Bạn có chắc chắn?",
-  description = "Hành động này không thể hoàn tác.",
-  confirmText = "Xác nhận",
-  cancelText = "Hủy",
+  title = "Are you sure?",
+  description = "This action cannot be undone.",
+  confirmText = "Confirm",
+  cancelText = "Cancel",
   variant = "destructive",
   loading = false,
 }: ConfirmDialogProps) {
@@ -53,7 +53,7 @@ export function ConfirmDialog({
             onClick={onConfirm}
             disabled={loading}
           >
-            {loading ? "Đang xử lý..." : confirmText}
+            {loading ? "Processing..." : confirmText}
           </Button>
         </DialogFooter>
       </DialogContent>

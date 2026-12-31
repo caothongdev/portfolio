@@ -15,10 +15,10 @@ export interface IProjectData {
 export const DATA = {
   HEADER: {
     NAME: "Hoang Cao Thong",
-    AGE: "16",
+    AGE: "17",
     PRONOUN: "he/him",
     HEADLINE:
-      "16yo Vietnamese dev • Building in public on X • Student → Tech Entrepreneur",
+      "17yo Vietnamese dev • Building in public on X • Student → Tech Entrepreneur",
     RESUME: "https://caothong.is-a.dev",
     EMAIL: "mailto:caothongdev@gmail.com",
     GITHUB: "https://github.com/caothongdev",
@@ -32,7 +32,7 @@ export const DATA = {
 
   ABOUT_ME: {
     INTRO:
-      "Hello! I'm Hoang Cao Thong, 16 years old, from Can Tho, Vietnam. I'm a young developer building in public on X and LinkedIn, sharing my journey, lessons learned, and creating value for the community.",
+      "Hello! I'm Hoang Cao Thong, 17 years old, from Can Tho, Vietnam. I'm a young developer building in public on X and LinkedIn, sharing my journey, lessons learned, and creating value for the community.",
     EXPERTISE:
       "I specialize in building websites, tools, and am passionate about System Design, Product Thinking, and Business Logic. My mission is to document my growth journey and share the most valuable insights I've learned with others.",
     BLOG: "I share my experiences, lessons learned from building projects, and valuable insights that can help others on their journey. Every post is about real problems, real solutions, and real growth.",
@@ -107,7 +107,7 @@ export const DATA = {
   },
 
   BLOGS: {
-    "Programming Journey of a 16-Year-Old Developer": {
+    "Programming Journey of a 17-Year-Old Developer": {
       DATE: "Coming Soon",
       TIME: "5",
       LINK: "https://caothong.is-a.dev/blog/programming-journey",

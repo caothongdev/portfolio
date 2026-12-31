@@ -23,9 +23,9 @@ export default function Error({
         </div>
         
         <div className="space-y-2">
-          <h1 className="text-4xl font-bold">Đã xảy ra lỗi!</h1>
+          <h1 className="text-4xl font-bold">Something went wrong!</h1>
           <p className="text-muted-foreground max-w-md">
-            Xin lỗi, có gì đó không đúng. Vui lòng thử lại sau.
+            Sorry, something went wrong. Please try again later.
           </p>
           {error.message && (
             <p className="text-sm text-destructive/80 font-mono bg-destructive/10 p-4 rounded-lg">
@@ -35,9 +35,9 @@ export default function Error({
         </div>
 
         <div className="flex gap-4 justify-center">
-          <Button onClick={reset}>Thử lại</Button>
+          <Button onClick={reset}>Try again</Button>
           <Button variant="outline" onClick={() => window.location.href = "/"}>
-            Về trang chủ
+            Back to home
           </Button>
         </div>
       </div>

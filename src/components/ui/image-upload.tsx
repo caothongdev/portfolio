@@ -17,7 +17,7 @@ export function ImageUpload({
   value, 
   onChange, 
   onRemove, 
-  placeholder = "Tải lên ảnh cover cho blog",
+  placeholder = "Upload a cover image for your blog",
   altText = "",
   onAltTextChange
 }: ImageUploadProps) {
@@ -32,13 +32,13 @@ export function ImageUpload({
 
     // Validate file type
     if (!file.type.startsWith('image/')) {
-      alert('Vui lòng chọn file hình ảnh');
+      alert('Please select an image file');
       return;
     }
 
     // Validate file size (5MB max)
     if (file.size > 5 * 1024 * 1024) {
-      alert('File quá lớn. Vui lòng chọn file nhỏ hơn 5MB');
+      alert('File is too large. Please choose a file smaller than 5MB');
       return;
     }
 
@@ -52,7 +52,7 @@ export function ImageUpload({
       setIsUploading(false);
     };
     reader.onerror = () => {
-      alert('Lỗi khi đọc file');
+      alert('Error reading file');
       setIsUploading(false);
     };
     reader.readAsDataURL(file);
@@ -60,7 +60,7 @@ export function ImageUpload({
 
   const handleUrlSubmit = () => {
     if (!imageUrl.trim()) {
-      alert('Vui lòng nhập URL hình ảnh');
+      alert('Please enter an image URL');
       return;
     }
 
@@ -71,34 +71,34 @@ export function ImageUpload({
       setImageUrl("");
       setShowUrlInput(false);
     } catch {
-      alert('URL không hợp lệ');
+      alert('Invalid URL');
     }
   };
 
   const suggestedImages = [
     {
       url: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&h=400&fit=crop",
-      alt: "Code trên màn hình laptop",
+      alt: "Code on a laptop screen",
       category: "Programming"
     },
     {
       url: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=400&fit=crop", 
-      alt: "Business charts và laptop",
+      alt: "Business charts and laptop",
       category: "Business"
     },
     {
       url: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=400&fit=crop",
-      alt: "Code editor với nhiều màu sắc",
+      alt: "Colorful code editor",
       category: "Development"
     },
     {
       url: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=800&h=400&fit=crop",
-      alt: "Laptop và sách lập trình", 
+      alt: "Laptop and programming books", 
       category: "Learning"
     },
     {
       url: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&h=400&fit=crop",
-      alt: "Tech workspace với multiple screens",
+      alt: "Tech workspace with multiple screens",
       category: "Tech"
     },
     {
@@ -133,16 +133,16 @@ export function ImageUpload({
         
         {onAltTextChange && (
           <div>
-            <label className="text-sm font-medium">Alt text (mô tả ảnh) *</label>
+            <label className="text-sm font-medium">Alt text (image description) *</label>
             <input
               type="text"
               value={altText}
               onChange={(e) => onAltTextChange(e.target.value)}
-              placeholder="Mô tả ngắn gọn về hình ảnh cho accessibility"
+              placeholder="Briefly describe the image for accessibility"
               className="w-full px-3 py-2 mt-1 border rounded-md bg-background text-sm"
             />
             <p className="text-xs text-muted-foreground mt-1">
-              Alt text giúp người khiếm thị hiểu nội dung ảnh và cải thiện SEO
+              Alt text helps visually impaired users understand the image and improves SEO
             </p>
           </div>
         )}
@@ -166,7 +166,7 @@ export function ImageUpload({
           <div>
             <h3 className="text-lg font-medium">{placeholder}</h3>
             <p className="text-sm text-muted-foreground">
-              PNG, JPG, GIF tới 5MB. Kích thước đề xuất: 800x400px
+              PNG, JPG, GIF up to 5MB. Recommended size: 800x400px
             </p>
           </div>
 
@@ -179,7 +179,7 @@ export function ImageUpload({
               className="flex items-center gap-2"
             >
               <Upload className="w-4 h-4" />
-              Tải lên file
+              Upload file
             </Button>
             
             <Button
@@ -189,7 +189,7 @@ export function ImageUpload({
               className="flex items-center gap-2"
             >
               <Link className="w-4 h-4" />
-              Dùng URL
+              Use URL
             </Button>
           </div>
 
@@ -215,18 +215,18 @@ export function ImageUpload({
               className="flex-1 px-3 py-2 border rounded-md bg-background"
             />
             <Button type="button" onClick={handleUrlSubmit}>
-              Thêm
+              Add
             </Button>
           </div>
           <p className="text-xs text-muted-foreground">
-            Nhập URL của hình ảnh từ internet
+            Enter the URL of an image from the internet
           </p>
         </div>
       )}
 
       {/* Suggested Images */}
       <div>
-        <h4 className="text-sm font-medium mb-3">Hoặc chọn từ ảnh gợi ý:</h4>
+        <h4 className="text-sm font-medium mb-3">Or choose from suggested images:</h4>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {suggestedImages.map((img, index) => (
             <button

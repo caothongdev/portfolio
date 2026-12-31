@@ -31,7 +31,7 @@ export function Header({ data }: { data: Record<string, string> }) {
   return (
     <section ref={ref} className="pt-12">
       <div className="flex flex-col md:flex-row items-start md:items-center gap-8">
-        {/* Avatar với hiệu ứng đảo màu */}
+        {/* Avatar with invert color effect */}
         <motion.div
           initial={{ opacity: 0, scale: 0.8, rotate: -6 }}
           animate={isInView ? { opacity: 1, scale: 1, rotate: 0 } : {}}

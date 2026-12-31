@@ -6,7 +6,7 @@ Portfolio cá nhân hiện đại với Next.js 15, TypeScript, và Tailwind CSS
 
 ## 👨‍💻 Về tôi
 
-**Hoàng Cao Thống**, 16 tuổi - Lập trình viên trẻ với tham vọng xây dựng thương hiệu cá nhân và tự do tài chính.
+**Hoàng Cao Thống**, 17 tuổi - Lập trình viên trẻ với tham vọng xây dựng thương hiệu cá nhân và tự do tài chính.
 
 - 🎯 **Mục tiêu**: Trở thành entrepreneur công nghệ
 - 🚀 **Chuyên môn**: Full-Stack Web Development

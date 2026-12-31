@@ -44,7 +44,7 @@ export default function NewBookPage() {
         router.push('/admin/books');
       } else {
         const error = await response.json();
-        alert(error.error || 'Có lỗi xảy ra');
+        alert(error.error || 'An error occurred');
       }
     } catch (error) {
       console.error('Error creating book:', error);
@@ -85,7 +85,7 @@ export default function NewBookPage() {
         <Link href="/admin/books">
           <Button variant="outline" size="sm">
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Quay lại
+            Back
           </Button>
         </Link>
         <div>
@@ -97,13 +97,13 @@ export default function NewBookPage() {
       <form onSubmit={handleSubmit}>
         <Card>
           <CardHeader>
-            <CardTitle>Thông Tin Sách</CardTitle>
+            <CardTitle>Book Information</CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
             {/* Title */}
             <div>
               <label className="block text-sm font-medium mb-2">
-                Tên sách <span className="text-red-500">*</span>
+                Book Title <span className="text-red-500">*</span>
               </label>
               <input
                 type="text"
@@ -118,7 +118,7 @@ export default function NewBookPage() {
             {/* Author */}
             <div>
               <label className="block text-sm font-medium mb-2">
-                Tác giả <span className="text-red-500">*</span>
+                Author <span className="text-red-500">*</span>
               </label>
               <input
                 type="text"
@@ -132,7 +132,7 @@ export default function NewBookPage() {
 
             {/* Cover Image */}
             <div>
-              <label className="block text-sm font-medium mb-2">Ảnh bìa</label>
+              <label className="block text-sm font-medium mb-2">Cover Image</label>
               <ImageUpload
                 value={formData.cover_image}
                 onChange={(url) => setFormData({ ...formData, cover_image: url })}
@@ -143,7 +143,7 @@ export default function NewBookPage() {
             {/* External URL */}
             <div>
               <label className="block text-sm font-medium mb-2">
-                Liên kết đến trang web sách riêng
+                Link to dedicated book website
               </label>
               <input
                 type="url"
@@ -153,13 +153,13 @@ export default function NewBookPage() {
                 placeholder="https://your-book-website.com/book-title"
               />
               <p className="text-xs text-muted-foreground mt-1">
-                Nếu để trống, sẽ sử dụng trang chi tiết nội bộ. Nếu điền URL, người đọc sẽ được chuyển đến trang web riêng của cuốn sách.
+                Leave empty to use the internal detail page. If a URL is provided, readers will be sent to the book's dedicated website.
               </p>
             </div>
 
             {/* Category */}
             <div>
-              <label className="block text-sm font-medium mb-2">Thể loại</label>
+              <label className="block text-sm font-medium mb-2">Category</label>
               <input
                 type="text"
                 value={formData.category}
@@ -171,7 +171,7 @@ export default function NewBookPage() {
 
             {/* Rating */}
             <div>
-              <label className="block text-sm font-medium mb-2">Đánh giá (1-5)</label>
+              <label className="block text-sm font-medium mb-2">Rating (1-5)</label>
               <div className="flex gap-2">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <button
@@ -196,9 +196,9 @@ export default function NewBookPage() {
                   onChange={(e) => setTagInput(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addTag())}
                   className="flex-1 px-3 py-2 border rounded-md"
-                  placeholder="Nhập tag và nhấn Enter"
+                  placeholder="Enter a tag and press Enter"
                 />
-                <Button type="button" onClick={addTag}>Thêm</Button>
+                <Button type="button" onClick={addTag}>Add</Button>
               </div>
               <div className="flex flex-wrap gap-2">
                 {formData.tags.map((tag) => (
@@ -215,19 +215,19 @@ export default function NewBookPage() {
 
             {/* Summary */}
             <div>
-              <label className="block text-sm font-medium mb-2">Tóm tắt ngắn</label>
+              <label className="block text-sm font-medium mb-2">Short Summary</label>
               <textarea
                 value={formData.summary}
                 onChange={(e) => setFormData({ ...formData, summary: e.target.value })}
                 className="w-full px-3 py-2 border rounded-md"
                 rows={3}
-                placeholder="Tóm tắt ngắn gọn về cuốn sách..."
+                placeholder="A brief summary of the book..."
               />
             </div>
 
             {/* Key Takeaways */}
             <div>
-              <label className="block text-sm font-medium mb-2">Những điểm chính rút ra</label>
+              <label className="block text-sm font-medium mb-2">Key Takeaways</label>
               <div className="flex gap-2 mb-2">
                 <input
                   type="text"
@@ -235,9 +235,9 @@ export default function NewBookPage() {
                   onChange={(e) => setTakeawayInput(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addTakeaway())}
                   className="flex-1 px-3 py-2 border rounded-md"
-                  placeholder="Nhập bài học và nhấn Enter"
+                  placeholder="Enter a takeaway and press Enter"
                 />
-                <Button type="button" onClick={addTakeaway}>Thêm</Button>
+                <Button type="button" onClick={addTakeaway}>Add</Button>
               </div>
               <div className="space-y-2">
                 {formData.key_takeaways.map((takeaway, index) => (
@@ -251,17 +251,17 @@ export default function NewBookPage() {
 
             {/* Content */}
             <div>
-              <label className="block text-sm font-medium mb-2">Nội dung chi tiết</label>
+              <label className="block text-sm font-medium mb-2">Detailed Content</label>
               <RichTextEditor
                 value={formData.content}
                 onChange={(value) => setFormData({ ...formData, content: value })}
-                placeholder="Viết tóm tắt chi tiết về cuốn sách..."
+                placeholder="Write a detailed summary of the book..."
               />
             </div>
 
             {/* Reading Date */}
             <div>
-              <label className="block text-sm font-medium mb-2">Ngày đọc</label>
+              <label className="block text-sm font-medium mb-2">Reading Date</label>
               <input
                 type="date"
                 value={formData.reading_date}
@@ -280,7 +280,7 @@ export default function NewBookPage() {
                 className="w-4 h-4"
               />
               <label htmlFor="published" className="text-sm font-medium">
-                Xuất bản ngay
+                Publish immediately
               </label>
             </div>
 

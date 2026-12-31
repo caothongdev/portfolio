@@ -12,7 +12,7 @@ interface SearchBarProps {
 
 export function SearchBar({
   onSearch,
-  placeholder = "Tìm kiếm...",
+  placeholder = "Search...",
   defaultValue = "",
   className = "",
 }: SearchBarProps) {

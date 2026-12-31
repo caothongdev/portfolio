@@ -38,10 +38,11 @@ export default function Page() {
         <h1 className="font-medium text-primary/90 text-base">my projects.</h1>
         <div className="max-w-4xl text-muted-foreground text-sm text-justify leading-relaxed">
           <p className="mt-2 mb-4">
-            Tôi là Hoàng Cao Thống, 16 tuổi, đầy tham vọng trong việc xây dựng 
-            thương hiệu cá nhân qua lập trình. Chuyên về phát triển Discord Bot, 
-            website bán hàng và các tools hỗ trợ kinh doanh. Mục tiêu của tôi là 
-            trở thành entrepreneur công nghệ và đạt được tự do tài chính từ sớm.
+            I'm Hoang Cao Thong, 17 years old, ambitious about building my
+            personal brand through programming. I specialize in developing
+            Discord bots, e-commerce websites, and business support tools. My
+            goal is to become a tech entrepreneur and achieve financial freedom
+            early.
           </p>
         </div>
       </section>

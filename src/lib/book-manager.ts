@@ -260,7 +260,7 @@ export class BookManager {
       .toLowerCase()
       .normalize("NFD") // Normalize Vietnamese characters
       .replace(/[\u0300-\u036f]/g, "") // Remove diacritics
-      .replace(/đ/g, "d")
+      .replace(/\u0111/g, "d")
       .replace(/[^a-z0-9\s-]/g, "") // Remove special characters
       .trim()
       .replace(/\s+/g, "-") // Replace spaces with hyphens

@@ -12,7 +12,7 @@ export default function Loading() {
         {/* Animated text */}
         <div className="space-y-2">
           <p className="text-lg font-medium text-foreground animate-pulse">
-            Đang tải...
+            Loading...
           </p>
           <div className="flex justify-center gap-1">
             <span className="w-2 h-2 bg-primary rounded-full animate-bounce"></span>

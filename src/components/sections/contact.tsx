@@ -100,7 +100,7 @@ function Newsletter() {
           </h3>
           <p className="max-w-md mt-2 text-muted-foreground text-sm">
             Lessons learned, mistakes made, wins celebrated — one honest letter
-            a week from a 16-year-old building in public.
+            a week from a 17-year-old building in public.
           </p>
         </div>
 

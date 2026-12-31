@@ -89,7 +89,7 @@ export default function BookDetailPage() {
             className="inline-flex items-center font-bold mb-6 hover:underline decoration-4 decoration-yellow-400 underline-offset-4"
           >
             <span className="material-symbols-outlined mr-2">arrow_back</span>
-            Quay lại danh sách
+            Back to list
           </Link>
 
           <div className="flex flex-col md:flex-row gap-12 items-start">
@@ -122,7 +122,7 @@ export default function BookDetailPage() {
               </h1>
               
               <p className="text-2xl text-gray-600 font-bold mb-4">
-                Tác giả: {book.author}
+                Author: {book.author}
               </p>
 
               {renderStars(book.rating)}
@@ -156,10 +156,10 @@ export default function BookDetailPage() {
           <div className="container mx-auto px-6">
             <div className="text-center mb-16">
               <h2 className="text-4xl font-black mb-4 uppercase tracking-wide">
-                Điểm Chính Rút Ra
+                Key Takeaways
               </h2>
               <p className="text-xl font-['Patrick_Hand',_cursive] max-w-2xl mx-auto">
-                Những bài học quý giá từ cuốn sách này
+                Valuable lessons from this book
               </p>
             </div>
 
@@ -169,9 +169,9 @@ export default function BookDetailPage() {
                   key={index}
                   className="bg-white border-4 border-black p-6 cursor-pointer transition-all hover:-translate-y-1 hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] group"
                   onClick={() => openModal({
-                    title: `Bài học ${index + 1}`,
+                    title: `Lesson ${index + 1}`,
                     desc: takeaway,
-                    action: 'Áp dụng ngay bài học này vào công việc hoặc cuộc sống của bạn!',
+                    action: 'Apply this lesson to your work or life right away!',
                     icon: 'lightbulb'
                   })}
                 >
@@ -196,7 +196,7 @@ export default function BookDetailPage() {
         <section className="py-20 border-t-4 border-black bg-white">
           <div className="container mx-auto px-6">
             <div className="max-w-4xl mx-auto">
-              <h2 className="text-4xl font-black mb-8 uppercase">Tóm Tắt Chi Tiết</h2>
+              <h2 className="text-4xl font-black mb-8 uppercase">Detailed Summary</h2>
               <div
                 className="prose prose-lg max-w-none"
                 dangerouslySetInnerHTML={{ __html: book.content }}
@@ -236,7 +236,7 @@ export default function BookDetailPage() {
                         {modalData.desc}
                       </p>
                       <div className="mt-4 p-4 bg-gray-100 border-l-4 border-black">
-                        <p className="font-bold text-sm uppercase mb-1">Hành động:</p>
+                        <p className="font-bold text-sm uppercase mb-1">Action:</p>
                         <p className="text-sm text-gray-800">{modalData.action}</p>
                       </div>
                     </div>
@@ -249,7 +249,7 @@ export default function BookDetailPage() {
                   className="w-full inline-flex justify-center border-2 border-black shadow-sm px-4 py-2 bg-black text-base font-medium text-white hover:bg-gray-800 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm"
                   onClick={closeModal}
                 >
-                  Đã hiểu
+                  Got it
                 </button>
               </div>
             </div>
@@ -261,16 +261,16 @@ export default function BookDetailPage() {
       <section className="py-20 bg-black text-white border-t-4 border-gray-800">
         <div className="container mx-auto px-6 text-center">
           <h2 className="text-4xl font-black mb-6 uppercase text-yellow-300">
-            Khám Phá Thêm Sách
+            Explore More Books
           </h2>
           <p className="text-xl mb-8 font-['Patrick_Hand',_cursive]">
-            Xem thêm những cuốn sách khác tôi đã đọc và tóm tắt
+            Check out more books I've read and summarized
           </p>
           <Link
             href="/books"
             className="inline-block bg-yellow-300 text-black font-bold py-4 px-8 border-2 border-white hover:bg-yellow-400 transition shadow-[4px_4px_0px_0px_#fff]"
           >
-            Quay Lại Thư Viện
+            Back to Library
           </Link>
         </div>
       </section>
