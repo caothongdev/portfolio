@@ -1,36 +1,27 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSupabase } from "@/lib/supabase";
+import { query, queryOne } from "@/lib/db";
 
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
     const slug = searchParams.get("slug");
 
-    const supabase = getSupabase();
-
     if (slug) {
-      const { data, error } = await supabase
-        .from("views")
-        .select("count")
-        .eq("blog_slug", slug)
-        .single();
+      const row = await queryOne<{ count: number }>(
+        "SELECT count FROM views WHERE blog_slug = $1",
+        [slug]
+      );
 
-      if (error && error.code !== "PGRST116") {
-        throw error;
-      }
-
-      return NextResponse.json({ count: data?.count ?? 0 });
+      return NextResponse.json({ count: row?.count ?? 0 });
     }
 
     // Return all view counts
-    const { data, error } = await supabase
-      .from("views")
-      .select("blog_slug, count");
-
-    if (error) throw error;
+    const rows = await query<{ blog_slug: string; count: number }>(
+      "SELECT blog_slug, count FROM views"
+    );
 
     const counts: Record<string, number> = {};
-    for (const row of data ?? []) {
+    for (const row of rows) {
       counts[row.blog_slug] = row.count;
     }
 
@@ -47,36 +38,15 @@ export async function POST(request: NextRequest) {
     const slug = body?.slug;
 
     if (!slug || typeof slug !== "string" || slug.length > 500) {
-      return NextResponse.json(
-        { error: "Invalid slug" },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: "Invalid slug" }, { status: 400 });
     }
 
-    const supabase = getSupabase();
+    const row = await queryOne<{ count: number }>(
+      "SELECT increment_view_count($1) AS count",
+      [slug]
+    );
 
-    // Use the atomic increment function
-    const { data, error } = await supabase.rpc("increment_view_count", {
-      p_slug: slug,
-    });
-
-    if (error) {
-      console.error("View increment RPC error:", error);
-      // Fallback: try manual upsert
-      const { data: upsertData, error: upsertError } = await supabase
-        .from("views")
-        .upsert(
-          { blog_slug: slug, count: 1, updated_at: new Date().toISOString() },
-          { onConflict: "blog_slug" }
-        )
-        .select("count")
-        .single();
-
-      if (upsertError) throw upsertError;
-      return NextResponse.json({ count: upsertData?.count ?? 1 });
-    }
-
-    return NextResponse.json({ count: data ?? 1 });
+    return NextResponse.json({ count: row?.count ?? 1 });
   } catch (error) {
     console.error("View counter POST error:", error);
     return NextResponse.json({ count: 0 }, { status: 200 });

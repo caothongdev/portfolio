@@ -35,20 +35,22 @@ Khi thêm sách mới trong trang Admin (/admin/books/new):
 
 ## Cập Nhật Database
 
-Để áp dụng tính năng này vào database Supabase, chạy migration:
+Trường `external_url` đã có sẵn trong schema Neon Postgres (`db/migrations/001_initial_schema.sql`). Nếu database đã tạo từ trước mà chưa có cột này, chạy:
+
+```bash
+bun run db:migrate
+```
+
+Hoặc thêm migration mới trong `db/migrations/` với câu lệnh:
 
 ```sql
--- File: supabase/migrations/004_add_external_url_to_books.sql
 ALTER TABLE books ADD COLUMN IF NOT EXISTS external_url TEXT;
 CREATE INDEX IF NOT EXISTS idx_books_external_url ON books(external_url) WHERE external_url IS NOT NULL;
-COMMENT ON COLUMN books.external_url IS 'URL to external website with detailed book review/summary';
 ```
 
 ### Cách Chạy Migration
-1. Đăng nhập vào Supabase Dashboard
-2. Vào SQL Editor
-3. Copy nội dung file `supabase/migrations/004_add_external_url_to_books.sql`
-4. Chạy query
+1. Cấu hình `DATABASE_URL_UNPOOLED` trong `.env.local`
+2. Chạy `bun run db:migrate`
 
 ## Ví Dụ Sử Dụng
 
@@ -94,7 +96,7 @@ External URL: (để trống)
 4. **src/app/admin/books/new/page.tsx** - Thêm input field cho external URL
 5. **src/app/admin/books/edit/[slug]/page.tsx** - Trang edit sách (mới tạo)
 6. **src/app/admin/books/page.tsx** - Cập nhật nút View
-7. **supabase/migrations/004_add_external_url_to_books.sql** - Migration SQL
+7. **db/migrations/001_initial_schema.sql** - Schema SQL (bao gồm `external_url`)
 
 ## Gợi Ý Phát Triển
 

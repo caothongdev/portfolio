@@ -7,8 +7,7 @@ Tính năng Books đã được tích hợp hoàn chỉnh vào portfolio của b
 ## ✨ Tính Năng Đã Implement
 
 ### 1. **Database Schema** ✅
-- Bảng `books` với đầy đủ các trường
-- Row Level Security (RLS) policies
+- Bảng `books` với đầy đủ các trường (Neon Postgres)
 - Indexes cho performance
 - Auto-update timestamp trigger
 
@@ -37,9 +36,8 @@ Tính năng Books đã được tích hợp hoàn chỉnh vào portfolio của b
 
 ### Bước 1: Run Migration
 ```bash
-# Chạy migration để tạo bảng books trong Supabase
-# Trong Supabase Dashboard > SQL Editor, paste nội dung từ:
-# supabase/migrations/002_books_schema.sql
+# Chạy migration để tạo schema trên Neon Postgres (dùng DATABASE_URL_UNPOOLED)
+bun run db:migrate
 ```
 
 ### Bước 2: Thêm Sách Mới
@@ -71,9 +69,9 @@ Tính năng Books đã được tích hợp hoàn chỉnh vào portfolio của b
 
 ```
 portfolio/
-├── supabase/
+├── db/
 │   └── migrations/
-│       └── 002_books_schema.sql       # Database schema
+│       └── 001_initial_schema.sql     # Database schema (Neon Postgres)
 ├── src/
 │   ├── types/
 │   │   └── book.ts                    # TypeScript types
@@ -165,8 +163,8 @@ Tạo file `src/app/admin/books/edit/[slug]/page.tsx` tương tự `new/page.tsx
 - Kiểm tra book có published = true không (nếu xem ở public page)
 
 ### Lỗi khi upload ảnh
-- Kiểm tra Supabase Storage bucket đã được tạo chưa
-- Kiểm tra policies của storage bucket
+- Ảnh được lưu dạng data URL trong nội dung sách (giới hạn 5MB)
+- Kiểm tra định dạng ảnh (JPEG, PNG, GIF, WebP) và dung lượng file
 
 ### Không thấy Books section trên homepage
 - Đảm bảo có ít nhất 1 book với `published = true`

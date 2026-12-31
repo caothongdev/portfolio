@@ -1,37 +1,38 @@
 import { auth } from "@/lib/auth.config";
 import { NextResponse } from "next/server";
 
-export default auth((req) => {
+function noIndex(response: NextResponse): NextResponse {
+  response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  return response;
+}
+
+export const proxy = auth((req) => {
   const { nextUrl } = req;
   const isLoggedIn = !!req.auth;
   const isAdmin = req.auth?.user?.role === "admin";
   const pathname = nextUrl.pathname;
 
-  // Protect admin routes
   if (pathname.startsWith("/admin")) {
-    // Allow access to login page
+    // Allow access to the login page.
     if (pathname === "/admin/login") {
-      // Redirect to dashboard if already logged in
       if (isLoggedIn && isAdmin) {
-        return NextResponse.redirect(new URL("/admin", nextUrl));
+        return noIndex(NextResponse.redirect(new URL("/admin", nextUrl)));
       }
-      return NextResponse.next();
+      return noIndex(NextResponse.next());
     }
 
-    // Redirect to login if not authenticated
     if (!isLoggedIn) {
       const loginUrl = new URL("/admin/login", nextUrl);
       loginUrl.searchParams.set("callbackUrl", pathname);
-      return NextResponse.redirect(loginUrl);
+      return noIndex(NextResponse.redirect(loginUrl));
     }
 
-    // Check if user has admin role
     if (!isAdmin) {
-      return NextResponse.redirect(new URL("/", nextUrl));
+      return noIndex(NextResponse.redirect(new URL("/", nextUrl)));
     }
   }
 
-  return NextResponse.next();
+  return noIndex(NextResponse.next());
 });
 
 export const config = {

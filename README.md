@@ -46,17 +46,13 @@ Tôi là **Hoàng Cao Thống**, 16 tuổi, đến từ Hậu Giang & Cần Thơ
 2. Cài đặt dependencies:
 
    ```bash
-   npm install
-   # hoặc
-   yarn install
+   bun install
    ```
 
 3. Chạy development server:
 
    ```bash
-   npm run dev
-   # hoặc
-   yarn dev
+   bun run dev
    ```
 
 4. Mở [http://localhost:3000](http://localhost:3000) trong trình duyệt.
@@ -96,7 +92,7 @@ Deploy trên Vercel:
 
 1. Cài đặt Vercel CLI:
    ```bash
-   npm install -g vercel
+   bun add -g vercel
    ```
 2. Chạy:
    ```bash
@@ -107,12 +103,12 @@ Deploy trên Vercel:
 ## 🚀 Scripts có sẵn
 
 ```bash
-npm run dev          # Chạy development server
-npm run build        # Build production
-npm run start        # Chạy production build
-npm run lint         # Chạy ESLint
-npm run format       # Format code với Prettier
-npm run typecheck    # Kiểm tra TypeScript
+bun run dev          # Chạy development server
+bun run build        # Build production
+bun run start        # Chạy production build
+bun run lint         # Chạy ESLint
+bun run format       # Format code với Prettier
+bun run typecheck    # Kiểm tra TypeScript
 ```
 
 ## 📞 Liên hệ

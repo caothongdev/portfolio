@@ -1,8 +1,35 @@
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
-import { supabase } from "@/lib/supabase";
+import { queryOne } from "@/lib/db";
 import bcrypt from "bcryptjs";
 import { loginSchema } from "@/lib/validations";
+import {
+  clearLoginFailures,
+  isLoginLocked,
+  recordLoginFailure,
+} from "@/lib/login-rate-limit";
+
+// Used to equalize response time when the email does not exist.
+const DUMMY_PASSWORD_HASH =
+  "$2b$10$pTxw/Kk7YN6fgGTnPhj2GOir0/YmTvKKBh17zCXKjYspQkarXtZbS";
+
+const configuredSecret = process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET;
+
+if (!configuredSecret && process.env.NODE_ENV !== "production") {
+  console.warn(
+    "[auth] NEXTAUTH_SECRET is not set. Using an insecure development-only secret. " +
+      "Set NEXTAUTH_SECRET in .env.local before deploying."
+  );
+}
+
+// Production requires a real secret (NextAuth will refuse to start without
+// one); development falls back to a fixed value so the login page can render
+// before .env.local is configured.
+const authSecret =
+  configuredSecret ||
+  (process.env.NODE_ENV !== "production"
+    ? "dev-only-insecure-auth-secret-change-me-before-production"
+    : undefined);
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   providers: [
@@ -13,34 +40,50 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       },
       async authorize(credentials) {
         try {
-          // Validate input
           const validatedFields = loginSchema.safeParse(credentials);
-          
+
           if (!validatedFields.success) {
             return null;
           }
 
           const { email, password } = validatedFields.data;
+          const normalizedEmail = email.trim().toLowerCase();
 
-          // Get user from database
-          const { data: user, error } = await supabase
-            .from('users')
-            .select('*')
-            .eq('email', email)
-            .single();
-
-          if (error || !user) {
+          if (isLoginLocked(normalizedEmail)) {
             return null;
           }
 
-          // Verify password
-          const isValidPassword = await bcrypt.compare(password, user.password_hash);
+          // Server-side database lookup: the database credential never
+          // reaches the browser.
+          const user = await queryOne<{
+            id: string;
+            email: string;
+            password_hash: string;
+            name: string;
+            role: string;
+          }>(
+            "SELECT id, email, password_hash, name, role FROM users WHERE email = $1",
+            [normalizedEmail]
+          );
 
-          if (!isValidPassword) {
+          if (!user) {
+            await bcrypt.compare(password, DUMMY_PASSWORD_HASH);
+            recordLoginFailure(normalizedEmail);
             return null;
           }
 
-          // Return user object
+          const isValidPassword = await bcrypt.compare(
+            password,
+            user.password_hash
+          );
+
+          if (!isValidPassword || user.role !== "admin") {
+            recordLoginFailure(normalizedEmail);
+            return null;
+          }
+
+          clearLoginFailures(normalizedEmail);
+
           return {
             id: user.id,
             email: user.email,
@@ -48,7 +91,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             role: user.role,
           };
         } catch (error) {
-          console.error('Auth error:', error);
+          console.error("Auth error:", error);
           return null;
         }
       },
@@ -71,11 +114,15 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     },
   },
   pages: {
-    signIn: '/admin/login',
+    signIn: "/admin/login",
   },
   session: {
-    strategy: 'jwt',
+    strategy: "jwt",
     maxAge: 24 * 60 * 60, // 24 hours
   },
-  secret: process.env.NEXTAUTH_SECRET,
+  // Credentials-only auth with a fixed base URL; trusting the deployment host
+  // keeps self-hosted `next start` working behind a reverse proxy (Vercel and
+  // Cloudflare auto-trust their host, but plain Node deployments do not).
+  trustHost: true,
+  secret: authSecret,
 });

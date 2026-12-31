@@ -70,6 +70,9 @@ next-env.d.ts
 ehthumbs.db
 Thumbs.db
 
+# Neon CLI project link (contains project/branch ids)
+.neon
+
 # Logs
 logs
 *.log
@@ -88,4 +91,3 @@ lerna-debug.log*
 yarn.lock
 package-lock.json
 pnpm-lock.yaml
-bun.lock

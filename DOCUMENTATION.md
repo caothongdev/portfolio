@@ -36,10 +36,12 @@ Portfolio cá nhân hiện đại với Next.js 15, TypeScript, và Tailwind CSS
 - ✅ Modern UI với ShadCN Components
 
 ### 🔐 Admin Panel
-- ✅ Blog Management (CRUD operations)
+- ✅ Blog & Book Management lưu trong Neon Postgres (CRUD operations)
 - ✅ Rich Text Editor cho nội dung
 - ✅ Image Upload & Management
-- ✅ Authentication với middleware
+- ✅ Đăng nhập server-side với NextAuth + bcrypt
+- ✅ Rate limiting cho đăng nhập (5 lần / 15 phút)
+- ✅ API ghi dữ liệu yêu cầu admin session
 - ✅ Confirmation Dialogs
 - ✅ Toast Notifications
 
@@ -55,9 +57,9 @@ Portfolio cá nhân hiện đại với Next.js 15, TypeScript, và Tailwind CSS
 - ✅ Dynamic Blog Detail Pages
 - ✅ Category & Tags Support
 - ✅ Draft/Published Status
-- ✅ LocalStorage Sync
-- ✅ View Counter (ready)
-- ✅ Search & Filter (ready)
+- ✅ Lưu trong Neon Postgres (hiển thị với mọi khách truy cập)
+- ✅ View Counter
+- ✅ Search & Filter
 
 ## 📦 Cài đặt
 
@@ -67,13 +69,13 @@ git clone https://github.com/caothongdev/portfolio.git
 cd portfolio
 
 # Cài đặt dependencies
-npm install
+bun install
 
 # Tạo file environment
 cp .env.example .env.local
 
 # Chạy development server
-npm run dev
+bun run dev
 ```
 
 Mở [http://localhost:3000](http://localhost:3000) để xem kết quả.
@@ -83,9 +85,13 @@ Mở [http://localhost:3000](http://localhost:3000) để xem kết quả.
 Tạo file `.env.local`:
 
 ```env
-# Admin Authentication
-ADMIN_PASSWORD=your-secure-password
-NEXT_PUBLIC_ADMIN_PASSWORD=admin123
+# Neon Postgres
+DATABASE_URL=postgresql://...@ep-xxxx-pooler.region.aws.neon.tech/neondb?sslmode=require
+DATABASE_URL_UNPOOLED=postgresql://...@ep-xxxx.region.aws.neon.tech/neondb?sslmode=require
+
+# NextAuth
+NEXTAUTH_SECRET=... # openssl rand -base64 32
+NEXTAUTH_URL=http://localhost:3000
 
 # Site URL
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
@@ -94,6 +100,21 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 CONTACT_EMAIL=caothongdev@gmail.com
 ```
 
+Có thể tạo/link project Neon bằng CLI (`neon projects create`, `neon link`) để tự ghi các biến database vào `.env.local`. Sau đó chạy migration và tạo tài khoản admin bằng:
+
+```bash
+bun run db:migrate
+```
+
+Sau đó tạo tài khoản admin bằng:
+
+```bash
+ADMIN_EMAIL=you@example.com \
+ADMIN_PASSWORD="a-long-random-password-123" \
+bun run admin:create
+```
+
+Mật khẩu admin không được seed sẵn trong SQL và không bao giờ dùng biến `NEXT_PUBLIC_*`.
 Xem `.env.example` để biết tất cả các biến môi trường có sẵn.
 
 ## 📁 Cấu trúc dự án
@@ -118,29 +139,39 @@ portfolio/
 │   ├── images/           # Images
 │   ├── icons/            # Icons & favicons
 │   └── manifest.json     # PWA manifest
-└── middleware.ts         # Next.js middleware
+├── proxy.ts              # Next.js 16 proxy (admin route protection)
+└── scripts/              # Utility scripts (e.g. create-admin)
 ```
 
 ## 🛠️ Scripts
 
 ```bash
-npm run dev          # Start development server
-npm run build        # Build for production
-npm run start        # Start production server
-npm run lint         # Run ESLint
-npm run format       # Format code with Prettier
-npm run typecheck    # Check TypeScript types
+bun run dev          # Start development server
+bun run build        # Build for production
+bun run start        # Start production server
+bun run lint         # Run ESLint
+bun run format       # Format code with Prettier
+bun run typecheck    # Check TypeScript types
+bun run admin:create # Create or rotate the admin account
 ```
 
 ## 🔒 Admin Panel
 
-Truy cập admin panel tại `/admin`
+Admin panel được ẩn khỏi thanh điều hướng công khai và không được index bởi
+công cụ tìm kiếm. Truy cập trực tiếp tại `/admin` (sẽ chuyển tới `/admin/login`).
 
-**Mật khẩu mặc định**: `admin123` (đổi trong production!)
+- Đăng nhập bằng email + mật khẩu admin đã tạo bằng `bun run admin:create`.
+- Mật khẩu được hash bằng bcrypt phía server; session dùng NextAuth JWT (24 giờ).
+- Tất cả API ghi dữ liệu (`/api/books`, `/api/blogs`, `/api/upload`,
+  `/api/admin/password`) đều kiểm tra admin session.
+- Mọi truy cập database đi qua server bằng `DATABASE_URL` (không có public key
+  hay secret nào được bundle ra client); API tự lọc draft và kiểm tra session.
+- Đổi mật khẩu trong `/admin/settings`.
 
 ### Tính năng Admin:
-- ✅ Quản lý blogs
+- ✅ Quản lý blogs (lưu Neon Postgres, publish hiển thị công khai)
 - ✅ Tạo/sửa/xóa blog posts
+- ✅ Quản lý sách
 - ✅ Upload hình ảnh
 - ✅ Rich text editor
 - ✅ Draft/Publish workflow
@@ -151,7 +182,7 @@ Truy cập admin panel tại `/admin`
 
 ```bash
 # Install Vercel CLI
-npm i -g vercel
+bun add -g vercel
 
 # Deploy
 vercel
@@ -162,19 +193,23 @@ Hoặc kết nối GitHub repo với Vercel để tự động deploy.
 ### Environment Variables trong Production
 
 Đảm bảo set các biến sau trong Vercel dashboard:
-- `ADMIN_PASSWORD`
+- `DATABASE_URL` (pooled), `DATABASE_URL_UNPOOLED` (dùng cho migration/admin script)
+- `NEXTAUTH_SECRET`, `NEXTAUTH_URL`
 - `NEXT_PUBLIC_SITE_URL`
 - Các biến email service (nếu dùng)
+
+Tạo tài khoản admin bằng `bun run admin:create` với `ADMIN_EMAIL` và `ADMIN_PASSWORD`
+(variables này chỉ cần khi chạy script, không cần đưa lên runtime).
 
 ## 📝 Sử dụng
 
 ### Thêm Blog mới
 
-1. Truy cập `/admin`
-2. Nhập mật khẩu admin
-3. Click "New Blog"
-4. Điền thông tin và nội dung
-5. Click "Save" hoặc "Publish"
+1. Truy cập `/admin` và đăng nhập bằng email/mật khẩu admin
+2. Click "Create new blog"
+3. Điền thông tin và nội dung
+4. Chọn trạng thái "Published" để hiển thị công khai
+5. Click "Create blog"
 
 ### Tùy chỉnh nội dung
 
@@ -217,20 +252,20 @@ import { YourFont } from "next/font/google";
 ```bash
 # Clear cache
 rm -rf .next node_modules
-npm install
-npm run build
+bun install
+bun run build
 ```
 
 ### TypeScript errors
 
 ```bash
-npm run typecheck
+bun run typecheck
 ```
 
 ### Linting issues
 
 ```bash
-npm run lint -- --fix
+bun run lint:fix
 ```
 
 ## 📄 License

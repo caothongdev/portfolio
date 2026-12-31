@@ -1,88 +1,67 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
+import DOMPurify from "dompurify";
+import { markdownToHtml } from "@/lib/markdown";
 import { ArrowLeft, Calendar, Clock, Tag, Eye, BookOpen } from "lucide-react";
-import { BlogManager } from "@/lib/blog-manager";
-import { BlogData } from "@/types/blog";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { getReadingTime, formatViewCount } from "@/lib/reading-time";
-import { logActivity } from "@/lib/activity-logger";
+import { formatViewCount } from "@/lib/reading-time";
 import { useViewCount } from "@/hooks/use-view-count";
+import type { BlogPost } from "@/types/blog";
 
-interface PageProps {
-  params: Promise<{ slug: string }>;
-}
-
-export default function BlogDetailPage({ params }: PageProps) {
+export default function BlogDetailPage() {
+  const params = useParams();
   const router = useRouter();
-  const [blog, setBlog] = useState<BlogData | null>(null);
+  const slug = decodeURIComponent(String(params.slug));
+  const [blog, setBlog] = useState<BlogPost | null>(null);
+  const [safeContent, setSafeContent] = useState("");
   const [loading, setLoading] = useState(true);
-  const [slug, setSlug] = useState<string>("");
-  const [readingTime, setReadingTime] = useState("");
-  
+
   const { count: views } = useViewCount({ slug, increment: true });
 
   useEffect(() => {
-    params.then((resolvedParams) => {
-      setSlug(resolvedParams.slug);
-    });
-  }, [params]);
+    let active = true;
 
-  useEffect(() => {
-    if (!slug) return;
-
-    const loadBlog = () => {
+    async function loadBlog() {
       try {
-        const blogManager = BlogManager.getInstance();
-        const blogs = blogManager.getBlogs();
-        
-        // Decode slug to get blog title
-        const title = decodeURIComponent(slug);
-        
-        if (blogs[title]) {
-          setBlog(blogs[title]);
-          
-          // Log blog view activity
-          logActivity.blogViewed(title);
-          
-          // Calculate reading time
-          const content = blogs[title].CONTENT || blogs[title].DESCRIPTION || "";
-          const { formatted } = getReadingTime(content);
-          setReadingTime(formatted);
-        } else {
-          // Try to find by LINK
-          const foundBlog = Object.entries(blogs).find(
-            ([, data]) => data.LINK === slug
-          );
-          
-          if (foundBlog) {
-            setBlog(foundBlog[1]);
-            
-            // Log blog view activity
-            logActivity.blogViewed(foundBlog[0]);
-            
-            // Calculate reading time
-            const content = foundBlog[1].CONTENT || foundBlog[1].DESCRIPTION || "";
-            const { formatted } = getReadingTime(content);
-            setReadingTime(formatted);
-          }
+        const response = await fetch(
+          `/api/blogs?slug=${encodeURIComponent(slug)}`
+        );
+        if (!response.ok) {
+          if (active) setBlog(null);
+          return;
         }
+        const data: BlogPost = await response.json();
+        if (active) setBlog(data);
       } catch (error) {
         console.error("Error loading blog:", error);
+        if (active) setBlog(null);
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
-    };
+    }
 
     loadBlog();
+
+    return () => {
+      active = false;
+    };
   }, [slug]);
+
+  useEffect(() => {
+    if (blog?.content) {
+      setSafeContent(DOMPurify.sanitize(markdownToHtml(blog.content)));
+    } else {
+      setSafeContent("");
+    }
+  }, [blog]);
 
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary" />
       </div>
     );
   }
@@ -90,13 +69,13 @@ export default function BlogDetailPage({ params }: PageProps) {
   if (!blog) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
-        <h1 className="text-4xl font-bold">Blog không tìm thấy</h1>
+        <h1 className="text-4xl font-bold">Blog not found</h1>
         <p className="text-muted-foreground">
-          Blog bạn đang tìm kiếm không tồn tại hoặc đã bị xóa.
+          The blog you are looking for does not exist or has been removed.
         </p>
         <Button onClick={() => router.push("/#blogs")}>
           <ArrowLeft className="mr-2 h-4 w-4" />
-          Quay lại trang chủ
+          Back to home
         </Button>
       </div>
     );
@@ -105,40 +84,29 @@ export default function BlogDetailPage({ params }: PageProps) {
   return (
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8 max-w-4xl">
-        {/* Back button */}
         <Button
           variant="ghost"
           onClick={() => router.push("/#blogs")}
           className="mb-6"
         >
           <ArrowLeft className="mr-2 h-4 w-4" />
-          Quay lại
+          Back
         </Button>
 
         <Card className="p-8">
-          {/* Header */}
           <header className="mb-8 border-b pb-6">
-            <h1 className="text-4xl font-bold mb-4">
-              {slug ? decodeURIComponent(slug) : "Loading..."}
-            </h1>
-            
+            <h1 className="text-4xl font-bold mb-4">{blog.title}</h1>
+
             <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
               <div className="flex items-center gap-2">
                 <Calendar className="h-4 w-4" />
-                <span>{blog.DATE}</span>
-              </div>
-              
-              <div className="flex items-center gap-2">
-                <Clock className="h-4 w-4" />
-                <span>{blog.TIME}</span>
+                <span>{blog.date}</span>
               </div>
 
-              {readingTime && (
-                <div className="flex items-center gap-2">
-                  <BookOpen className="h-4 w-4" />
-                  <span>{readingTime}</span>
-                </div>
-              )}
+              <div className="flex items-center gap-2">
+                <Clock className="h-4 w-4" />
+                <span>{blog.reading_time} min read</span>
+              </div>
 
               {views > 0 && (
                 <div className="flex items-center gap-2">
@@ -147,23 +115,22 @@ export default function BlogDetailPage({ params }: PageProps) {
                 </div>
               )}
 
-              {blog.CATEGORY && (
+              {blog.category && (
                 <div className="flex items-center gap-2">
                   <Tag className="h-4 w-4" />
-                  <span>{blog.CATEGORY}</span>
+                  <span>{blog.category}</span>
                 </div>
               )}
 
-              {blog.AUTHOR && (
-                <div className="flex items-center gap-2">
-                  <span>Tác giả: {blog.AUTHOR}</span>
-                </div>
-              )}
+              <div className="flex items-center gap-2">
+                <BookOpen className="h-4 w-4" />
+                <span className="font-mono text-xs">/blogs/{blog.slug}</span>
+              </div>
             </div>
 
-            {blog.TAGS && blog.TAGS.length > 0 && (
+            {(blog.tags ?? []).length > 0 && (
               <div className="flex flex-wrap gap-2 mt-4">
-                {blog.TAGS.map((tag) => (
+                {(blog.tags ?? []).map((tag) => (
                   <span
                     key={tag}
                     className="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full"
@@ -175,58 +142,37 @@ export default function BlogDetailPage({ params }: PageProps) {
             )}
           </header>
 
-          {/* Featured Image */}
-          {blog.IMAGE && (
+          {blog.image && (
             <div className="mb-8 rounded-lg overflow-hidden">
               <img
-                src={blog.IMAGE}
-                alt={blog.IMAGE_ALT || "Blog image"}
+                src={blog.image}
+                alt={blog.image_alt || blog.title}
                 className="w-full h-auto object-cover"
               />
             </div>
           )}
 
-          {/* Description */}
           <div className="mb-8">
             <p className="text-lg text-muted-foreground leading-relaxed">
-              {blog.DESCRIPTION}
+              {blog.description}
             </p>
           </div>
 
-          {/* Content */}
-          {blog.CONTENT && (
-            <div 
-              className="prose prose-slate dark:prose-invert max-w-none"
-              dangerouslySetInnerHTML={{ __html: blog.CONTENT }}
-            />
-          )}
+          <div
+            className="prose prose-slate dark:prose-invert max-w-none"
+            dangerouslySetInnerHTML={{ __html: safeContent }}
+          />
 
-          {/* Footer */}
           <footer className="mt-8 pt-6 border-t">
-            <div className="flex justify-between items-center">
-              <div className="text-sm text-muted-foreground">
-                {blog.CREATED_AT && (
-                  <p>
-                    Tạo ngày:{" "}
-                    {new Date(blog.CREATED_AT).toLocaleDateString("vi-VN")}
-                  </p>
-                )}
-                {blog.UPDATED_AT && (
-                  <p>
-                    Cập nhật:{" "}
-                    {new Date(blog.UPDATED_AT).toLocaleDateString("vi-VN")}
-                  </p>
-                )}
-              </div>
-
-              {blog.LINK && (
-                <Button
-                  variant="outline"
-                  onClick={() => window.open(blog.LINK, "_blank")}
-                >
-                  Xem bài viết gốc
-                </Button>
-              )}
+            <div className="text-sm text-muted-foreground">
+              <p>
+                Updated:{" "}
+                {new Date(blog.updated_at).toLocaleDateString(undefined, {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                })}
+              </p>
             </div>
           </footer>
         </Card>

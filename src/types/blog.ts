@@ -1,3 +1,4 @@
+// Legacy shape used by the static DATA.BLOGS entries on the home page.
 export interface BlogData {
   DATE: string;
   TIME: string;
@@ -5,7 +6,7 @@ export interface BlogData {
   DESCRIPTION: string;
   CONTENT?: string;
   TAGS?: string[];
-  STATUS?: 'draft' | 'published';
+  STATUS?: "draft" | "published";
   AUTHOR?: string;
   CREATED_AT?: string;
   UPDATED_AT?: string;
@@ -20,30 +21,40 @@ export interface BlogsData {
   [key: string]: BlogData;
 }
 
-export interface BlogFormData {
+// Database-backed blog post shape (matches the `blogs` table).
+export interface BlogPost {
+  id: string;
   title: string;
-  date: string;
-  time: string;
-  link: string;
+  slug: string;
   description: string;
   content: string;
+  image: string | null;
+  image_alt: string | null;
   tags: string[];
-  status: 'draft' | 'published';
-  category: string;
-  image?: string;
-  imageAlt?: string;
+  category: string | null;
+  status: "draft" | "published";
+  reading_time: number;
+  date: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface BlogFormData {
+  title: string;
+  description: string;
+  content: string;
+  image?: string | null;
+  image_alt?: string | null;
+  tags: string[];
+  category?: string | null;
+  status: "draft" | "published";
+  reading_time: number;
+  date: string;
 }
 
 export interface BlogFilters {
   category?: string;
-  status?: 'draft' | 'published';
+  status?: "draft" | "published";
   tags?: string[];
   search?: string;
-}
-
-export interface BlogApiResponse {
-  success: boolean;
-  message?: string;
-  data?: BlogsData | BlogData;
-  error?: string;
 }
